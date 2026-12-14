@@ -246,7 +246,7 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <div class="bodycopy">
 <div class="tiny">Attempt 05</div><h3>Holding the spectrogram fixed</h3>
 <p>We held a single spectrogram fixed throughout video denoising. At each step, Wan adjusted the video so the average brightness of row <i>y</i> in frame <i>k</i> would match the spectrogram value at row <i>y</i>, column <i>k</i>. The model could arrange details within each row.</p>
-<p>The constraint left room for texture, but every frame still had to fit a fixed brightness profile. If a bright stripe cut across a dark train, only the picture could adapt. The spectrum could never respond to the scene.</p>
+<p>The constraint left room for texture, but every frame still had to fit a fixed brightness profile. If a bright stripe cut across a dark train, only the picture could adapt. The spectrum could never respond to the scene. The recovered audio sounded noisy and occasionally harsh, with sharp bursts. This approach fell short of our goal of a clear soundtrack.</p>
 <p class="direction"><strong>Final change</strong> Recompute the target from both predictions and feed a bounded correction to each model. The final readout also keeps four time columns per frame instead of one.</p>
 </div>
 <figure>
