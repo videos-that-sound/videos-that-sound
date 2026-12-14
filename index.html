@@ -76,7 +76,7 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <canvas class="signal" aria-hidden="true"></canvas>
 <div class="kicker">UC Berkeley <i></i> CS 180 <i></i> Fall 2026</div>
 <h1><span>Videos That Sound</span></h1>
-<p>Generating videos whose soundtracks are encoded in the pixels themselves.</p>
+<p>We recover the entire soundtrack from the video frames alone.</p>
 </section>
 <section id="demos" class="wrap" aria-label="Demos">
 <div class="player" id="player" role="group" aria-label="Demo player">
@@ -107,7 +107,7 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <section class="chapter" id="background">
 <div class="eyebrow">01 &nbsp; Overview &amp; related work</div>
 <div class="split"><h2>Can the same pixels carry motion and sound?</h2>
-<div class="bodycopy"><p class="lead">Delete the audio track from a normal video and the sound is gone. We wanted to recover the tiger’s growl from the very frames that show its jaws opening.</p>
+<div class="bodycopy"><p class="lead">The same pixels that show the tiger opening its jaws also carry its growl. The audio model guides generation. Once we save the frames, we can discard its prediction and recover the entire soundtrack from pixel brightness alone.</p>
 <p>In CS 180’s visual anagrams project, we combined diffusion predictions so a single image made sense from two viewpoints. <a href="https://ificl.github.io/images-that-sound/">Images That Sound</a> takes that idea across senses. An image model and a sound model denoise one shared latent, a compressed representation. The resulting picture doubles as a spectrogram, where brightness describes energy at a particular frequency and time.</p>
 <p>Video adds a timing problem. A still image can hold seconds of sound, but at 25 frames per second each picture lasts just 40 milliseconds. We give each frame a short stretch of one continuous spectrogram. Filtering removes fine horizontal detail from the sound readout, leaving room in the picture for stripes, whiskers and moving wheels.</p>
 </div></div>
@@ -274,12 +274,15 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <p>Stripes and brightness pulses expose the spectrogram, especially on the pig’s fence. The wave sounds closer to broadband noise than a distinct breaker. The professor’s speech is synthetic, and the model does not enforce lip synchronization. Matching duration alone cannot place a growl at the instant a jaw opens.</p>
 <p><strong>Next experiment.</strong> Hold the tiger and train prompts and seeds fixed, vary feedback onset and cap separately, and measure frame-to-frame brightness changes alongside caption similarity. Then compare a marked jaw opening or wheel beat with the audio envelope and ask blinded listeners to judge timing.</p>
 </div></div></section>
-<section class="chapter"><div class="eyebrow">06 &nbsp; Contributions &amp; novelty</div><div class="split">
-<h2>What we added to <em>Images That Sound</em></h2><div class="bodycopy numbered">
+<section class="chapter"><div class="eyebrow">06 &nbsp; Conclusion</div><div class="split">
+<h2>The frames carry the entire soundtrack</h2><div class="bodycopy">
+<p class="lead">For the train, we gave the decoder 124 lossless frames and their timing. It recovered all 79,360 audio samples exactly, without the original audio track, the prompts or the audio latent.</p>
+<h3 style="margin:28px 0 20px">Our contributions beyond <em>Images That Sound</em></h3>
+<div class="numbered">
 <p><strong>A video-to-sound time mapping.</strong> Four spectrogram columns per frame keep the sound aligned to video duration, with filter context across frame boundaries.</p>
 <p><strong>Feedback between incompatible models.</strong> We compare decoded predictions, then return bounded changes through each model’s own encoder without retraining either model.</p>
 <p><strong>A verifiable export.</strong> We preserve the grayscale signal in native color and test whether a fresh decode from saved pixels reproduces the soundtrack.</p>
-</div></div></section>
+</div></div></div></section>
 <section id="references" class="chapter">
 <div class="eyebrow">07 &nbsp; References</div>
 <div class="split"><h2>References</h2>
