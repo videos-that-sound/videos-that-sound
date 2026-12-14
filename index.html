@@ -274,9 +274,11 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <p>Stripes and brightness pulses expose the spectrogram, especially on the pig’s fence. The wave sounds closer to broadband noise than a distinct breaker. The professor’s speech is synthetic, and the model does not enforce lip synchronization. Matching duration alone cannot place a growl at the instant a jaw opens.</p>
 <p><strong>Next experiment.</strong> Hold the tiger and train prompts and seeds fixed, vary feedback onset and cap separately, and measure frame-to-frame brightness changes alongside caption similarity. Then compare a marked jaw opening or wheel beat with the audio envelope and ask blinded listeners to judge timing.</p>
 </div></div></section>
-<section class="chapter"><div class="eyebrow">06 &nbsp; Conclusion</div><div class="split">
-<h2>The frames carry the entire soundtrack</h2><div class="bodycopy">
-<p class="lead">For the train, we gave the decoder 124 lossless frames and their timing. It recovered all 79,360 audio samples exactly, without the original audio track, the prompts or the audio latent.</p>
+<section class="chapter" id="conclusion"><div class="eyebrow">06 &nbsp; Conclusion</div><div class="split">
+<h2>What we built</h2><div class="bodycopy">
+<p class="lead">We built a system that generates short videos and recovers their <strong>entire soundtrack from the video frames alone.</strong></p>
+<p>Our generator takes two descriptions, one for what to see and one for what to hear. For the tiger, we asked for a head lifting and jaws opening, paired with “tiger growling”. Wan and Auffusion guide each other as they generate the scene. The result is a sequence of color frames whose brightness also carries the growl.</p>
+<p>Our decoder reads those frames in order, turns their brightness into one spectrogram and synthesizes the sound. It needs no prompts, audio track or saved audio latent. In the train test, the decoder recovered all 79,360 audio samples exactly from 124 lossless frames and their timing.</p>
 <h3 style="margin:28px 0 20px">Our contributions beyond <em>Images That Sound</em></h3>
 <div class="numbered">
 <p><strong>A video-to-sound time mapping.</strong> Four spectrogram columns per frame keep the sound aligned to video duration, with filter context across frame boundaries.</p>
