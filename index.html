@@ -43,7 +43,6 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 @media(max-width:800px){.walk-content .explain{grid-template-columns:1fr;gap:10px}.explain p{font-size:13px}#stepStat{white-space:normal}#walk{padding:15px 14px}.illustration{margin:0 -14px}.step-line{margin:0}.walk-controls{padding-top:10px}.view-row{font-size:11px}.view-row button{font-size:11px}.stage-details{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:space-between}.walk-content{padding:0}.explain #listen{margin:0;padding:5px 10px;font-size:12px}}
 @media(max-width:600px){.walk-content .explain{min-height:204px;align-content:start}.walk-head .tiny{font-size:9px}.view-row>span{font-size:0}.view-row>span:after{content:'Drag to rotate';font-size:11px}.illustration{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#777b76 #282c28}#diagram{min-width:620px;touch-action:pan-x pan-y}.stages button{font-size:11px}.view-row{margin:2px 0 0;gap:4px;flex-wrap:wrap}.view-row button{padding:4px 8px}}
 
-.stand-in{color:var(--orange);font:600 12px var(--mono);margin-bottom:12px;letter-spacing:.05em;text-transform:uppercase}
 #fitView{display:none}.illustration.fit #diagram{min-width:0;touch-action:none}#diagram:focus-visible{outline:2px solid #ff8255;outline-offset:-2px}
 @media(max-width:600px){#fitView{display:block}.view-row>span:after{content:'Swipe to explore'}.view-row button{padding:4px 6px}}
 @media(min-width:950px) and (max-height:900px){#walk{padding-top:14px;padding-bottom:12px}.walk-content .explain{padding:9px 0;min-height:104px}.walk-head{font-size:16px}.stages button{padding:8px 5px}.stages{margin-top:5px}.view-row{padding:6px 0}.walk-controls{padding-top:8px}.illustration{background:#141615}#diagram{width:auto;height:clamp(338px,49vh,510px);margin:auto}.explain h3{font-size:19px;margin-bottom:4px}.explain p{font-size:13px}}
@@ -250,16 +249,16 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <video class="archive" controls playsinline preload="metadata" id="blend" poster="demos/baselines/train-overlay-025-poster.png" aria-label="Train with 25 percent spectrum overlay"></video>
 <figcaption id="blendNote" aria-live="polite"></figcaption>
 </figure>
-</article><article class="trial">
+</article><article class="trial" id="attempt-5">
 <div class="bodycopy">
 <div class="tiny">Attempt 05</div><h3>Holding the spectrogram fixed</h3>
-<p>We also tried steering only the video. We picked a spectrogram in advance and required the average brightness of row <i>y</i> in frame <i>k</i> to match the value at row <i>y</i>, column <i>k</i> of that spectrogram. Wan was free to arrange detail along each row however it liked.</p>
+<p>We held a single spectrogram fixed throughout video denoising. At each step, Wan adjusted the video so the average brightness of row <i>y</i> in frame <i>k</i> would match the spectrogram value at row <i>y</i>, column <i>k</i>. The model could arrange details within each row.</p>
 <p>That left room for texture, but every frame still had to hit a fixed brightness profile. When a bright stripe crossed a dark train, only the picture could give way, because the sound had no chance to respond to the scene. The audio also came out worse than with two-way feedback.</p>
 <p class="direction"><strong>Final change</strong> Rebuild the target from both predictions on every feedback step and send a bounded correction to each model. We also gave each frame four time columns instead of one.</p>
 </div>
-<figure><div class="stand-in">Illustration only · 50% overlay</div>
-<video class="archive" id="fixed" controls preload="metadata" playsinline poster="demos/baselines/train-overlay-050-poster.png" aria-label="Illustrative 50 percent overlay, used in place of the lost fixed-spectrogram run"></video>
-<figcaption>We lost the original clip, so the 50% blend stands in here to show what imposing a spectrogram looks like. The numbers below only cover the comparisons we actually recorded.</figcaption>
+<figure>
+<video class="archive" id="fixed" controls preload="metadata" playsinline src="assets/iterations/fixed-spectrogram-train.mp4" poster="assets/iterations/fixed-spectrogram-train-poster.jpg" aria-label="Train video from the fixed-spectrogram experiment"></video>
+<figcaption>In the fixed-spectrogram run, the train rounds the bend while horizontal brightness bands remain visible across the scene.</figcaption>
 </figure>
 </article>
 </section>
@@ -442,7 +441,6 @@ function showVariant(i,initial=false){
 }
 all('.variant button').forEach((btn,i)=>btn.onclick=()=>showVariant(i));
 $('#car').src=archiveURL('old');showVariant(0);
-$('#fixed').src=archiveURL('train-overlay-050');
 const players=[movie,$('#car'),comparison,...samples,$('#fixed')];
 function solo(v){for(const a of [...players,walkAudio])if(a&&v!==a&&!a.paused)a.pause()}
 players.forEach(a=>a.addEventListener('play',()=>solo(a)));
