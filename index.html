@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Videos That Sound · CS 180</title>
-<meta name="description" content="A UC Berkeley CS 180 experiment in generating moving images that carry a continuous soundtrack in their pixels. Watch seven examples and follow the diffusion process.">
+<meta name="description" content="Generated videos whose soundtrack is hidden in their own pixels. A UC Berkeley CS 180 final project with seven demos and an interactive walkthrough of the method.">
+<meta property="og:title" content="Videos That Sound">
+<meta property="og:description" content="Generated videos whose soundtrack is hidden in their own pixels. A UC Berkeley CS 180 final project.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://videos-that-sound.github.io/videos-that-sound/demos/color/tiger-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 13v6m6-14v22m6-25v28m6-22v16m6-11v6' stroke='%23f35326' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Inter;src:url(assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -77,7 +82,7 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <canvas class="signal" aria-hidden="true"></canvas>
 <div class="kicker">UC Berkeley <i></i> CS 180 <i></i> Fall 2026 <i></i> Group ID 53</div>
 <h1><span>Videos That Sound</span></h1>
-<p>We recover the entire soundtrack from the video frames alone.</p>
+<p>Generated videos whose soundtrack is hidden in their own pixels.</p>
 <p class="team-members">Ryan Black, Ryan Trinh, Xiao Zhang, Zachary Szeto</p>
 </section>
 <section id="demos" class="wrap" aria-label="Demos">
@@ -109,13 +114,15 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <section class="chapter" id="background">
 <div class="eyebrow">01 &nbsp; Overview &amp; related work</div>
 <div class="split"><h2>Can the same pixels carry motion and sound?</h2>
-<div class="bodycopy"><p class="lead">The same pixels that show the tiger opening its jaws also carry its growl. The audio model guides generation. Once we save the frames, we can discard its prediction and recover the entire soundtrack from pixel brightness alone.</p>
-<p>In CS 180’s visual anagrams project, we combined diffusion predictions so a single image made sense from two viewpoints. <a href="https://ificl.github.io/images-that-sound/">Images That Sound</a> takes that idea across senses. An image model and a sound model denoise one shared latent, a compressed representation. The resulting picture doubles as a spectrogram, where brightness describes energy at a particular frequency and time.</p>
-<p>Video adds a timing problem. A still image can hold seconds of sound, but at 25 frames per second each picture lasts just 40 milliseconds. We give each frame a short stretch of one continuous spectrogram. Filtering removes fine horizontal detail from the sound readout, leaving room in the picture for stripes, whiskers and moving wheels.</p>
+<div class="bodycopy"><p class="lead"><em>Images That Sound</em> showed that one generated picture can also be a spectrogram: look at it and you see a castle, play it and you hear bells. We wanted to know whether the trick survives motion.</p>
+<p>Every clip above was made that way. When the tiger opens its jaws, the growl you hear was read straight out of the brightness of the frames you are watching, and nothing from the audio model was attached afterwards.</p>
+<p>A spectrogram shows sound as an image, with time running left to right, frequency running bottom to top and brightness giving loudness. Spectrograms of natural sounds don’t look like photographs, and a photograph played as a spectrogram sounds like noise. <a href="https://ificl.github.io/images-that-sound/">Images That Sound</a> (Chen, Geng &amp; Owens, 2024) closes that gap with diffusion. If you did the visual anagrams project in this class, the trick will feel familiar. Instead of combining two views of one image, an image model and an audio model denoise the same latent, so the result has to satisfy both prompts.</p>
+<p>Video makes the question harder and more interesting. Models that add sound to a video, or generate the two together like MM-Diffusion, produce two separate outputs, and nothing asks the pixels themselves to mean anything audible. We wanted the opposite constraint: the frames <em>are</em> the soundtrack. Throw away the audio track and you can rebuild it from the picture.</p>
+<p>The hard part turned out to be time. A spectrogram image naturally spans several seconds of sound, but at 25 frames per second a video frame is on screen for only 40 ms. Our answer is to give each frame a short slice of one long spectrogram that runs through the whole clip. Because the readout low-pass filters across frames, fine horizontal detail barely reaches the sound, which leaves the picture free to keep things like stripes, whiskers and spinning wheels.</p>
 </div></div>
 <div class="prior">
 <div class="row"><h3>Images That Sound</h3><a class="text-link" href="https://ificl.github.io/images-that-sound/">Authors’ gallery ↗</a></div>
-<p>These are three of our <a href="https://github.com/videos-that-sound/videos-that-sound/tree/main/archive/images-that-sound-stage1">reproductions</a> using Stable Diffusion 1.5 and Auffusion. Press play to hear a still picture read from left to right. Each column represents 10 ms of sound.</p>
+<p>We started by reproducing the paper. Stable Diffusion 1.5 and Auffusion happen to share a VAE and a noise schedule, so both denoisers can work on literally the same latent. As in the paper, we let the audio model run alone for the first 10 of 100 steps and then averaged the two noise predictions at every step after that. Here are three of our results. Press play to hear each image read from left to right, 10 ms per column.</p>
 <div class="samples">
 <button data-sample="bells" aria-pressed="false"><span class="scan"><img src="archive/images-that-sound-stage1/results/bells/image.png" alt="Castle towers crossed by horizontal stripes"><i></i></span><span class="row"><svg><use href="#play"/></svg>Castle bells <small>9.92 s</small></span></button>
 <button data-sample="garden" aria-pressed="false"><span class="scan"><img src="archive/images-that-sound-stage1/results/garden/image.png" alt="Garden path and bench"><i></i></span><span class="row"><svg><use href="#play"/></svg>Garden birds <small>9.92 s</small></span></button>
@@ -126,7 +133,7 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <section class="chapter" id="method">
 <div class="eyebrow">02 &nbsp; Method</div>
 <h2>Two models, one spectrogram target</h2>
-<p class="lead summary">Wan generates motion across frames. Auffusion predicts a sound from a separate prompt. During denoising, we compare what the video would sound like with what the audio model predicts.</p>
+<p class="lead summary">Wan2.2 generates the video and Auffusion generates the sound, each from its own prompt. Every few denoising steps we ask what the video would sound like if we decoded it right now, compare that with what the audio model is predicting, and nudge both models toward agreement.</p>
 <figure id="walk">
 <div class="walk-head row"><div class="row"><svg><use href="#logo"/></svg>3D walkthrough</div><span class="tiny">Tiger &nbsp; / &nbsp; 50 steps</span></div>
 <div class="stages" role="group" aria-label="Walkthrough stages">
@@ -138,7 +145,7 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <h4>Wan2.2 · Video</h4><p>A realistic fixed-camera wildlife documentary medium close-up of one Bengal tiger in a shaded forest. Soft natural side light illuminates its orange striped face and white chest. Dark leafy forest in the upper background, light sandy ground below. Keep its whole head, both ears, chin, neck and upper chest centered with generous space around them throughout the shot. The tiger starts with its mouth closed. It lifts its head and shoulders noticeably, pulls back its lips and opens its lower jaw wide into one sustained powerful roar, exposing the canine teeth and tongue. Its throat and chest move with the effort. After the roar its neck relaxes and it lowers its head and closes its mouth before the clip ends. Smooth articulated head, jaw and shoulder movement, consistent face and fur stripes, realistic anatomy. The camera stays completely still, one continuous shot.</p>
 <h4>Auffusion · Audio</h4><p>tiger growling</p>
 <details><summary>Negative prompts</summary><p><strong>Wan2.2</strong> cropped head, cropped ears, cropped chin, head outside the frame, static image, slideshow, frozen animal, horizontal sliding, camera pan, camera zoom, cuts, duplicate tiger, second head, extra limbs, deformed jaw, cartoon, painting, oversaturated colors, flickering, blur, text, subtitles, watermark</p><p><strong>Auffusion</strong> None</p></details>
-<a href="https://github.com/videos-that-sound/videos-that-sound/blob/main/configs/tiger.json" target="_blank" rel="noopener" class="text-link">View the run configuration ↗</a></dialog>
+<h4>Run settings</h4><p>125 frames at 896 × 512 and 25 fps, 50 sampling steps. Video seed 42, audio seed 8202. Classifier-free guidance 5 for Wan and 10 for Auffusion. Feedback every third step from the halfway point, with a 98% audio / 2% video target.</p></dialog>
 <div class="walk-content">
 <div class="illustration"><canvas tabindex="0" width="1120" height="560" id="diagram" role="img" aria-label="Two noisy states, video and audio"></canvas></div>
 <div id="finalScene" hidden>
@@ -159,66 +166,66 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <output for="position" id="elapsed">0:00 / 0:32</output>
 </div>
 </figure>
-<figcaption class="walk-note">The animation follows the <a href="https://github.com/videos-that-sound/videos-that-sound/blob/main/docs/VALIDATION.md#full-gpu-reproduction">tiger reproduction</a>. Orange ticks mark the nine feedback steps. The lower path runs only after denoising. The video previews blend six saved forecasts. The spectra in the feedback loop use checkpoints 31 and 50. Noise and transitions are illustrative. Step numbers start at 1.</figcaption>
+<figcaption class="walk-note">This walkthrough replays our actual tiger run. Orange ticks mark the nine steps where feedback was applied, and the bottom row is the decoding that happens after denoising finishes. The video previews interpolate between six saved predictions, the feedback spectra come from steps 31 and 50, and the noise and transitions are drawn for illustration.</figcaption>
 <div class="split technical"><h3>Updating the two latents</h3>
 <div class="bodycopy">
-<p>Wan2.2-TI2V-5B uses a 48-channel video latent and a flow-matching update. Auffusion uses a 4-channel audio latent and a diffusion update. Their coordinates are incompatible. We align noise levels and decode each model’s clean prediction with its own variational autoencoder (VAE).</p>
-<p>On feedback steps, we read a spectrogram <i>S<sub>v</sub></i> from the predicted video and take the matching time span <i>S<sub>a</sub></i> from the audio prediction. Their weighted average gives a new target for this step.</p>
+<p>This is where we had to leave the original method behind. Wan2.2-TI2V-5B represents video with a 48-channel latent and samples with flow matching, while Auffusion uses a 4-channel latent and ordinary diffusion. There is no shared latent to average. Instead, we line up the two noise schedules and have each model decode its current clean prediction through its own VAE, so the two can be compared as images.</p>
+<p>On a feedback step, we read a spectrogram <i>S<sub>v</sub></i> out of the predicted video and take the matching stretch <i>S<sub>a</sub></i> of the predicted audio. Their weighted average becomes the target for that step:</p>
 <div class="math"><i>S</i>* = 0.98&thinsp;<i>S<sub>a</sub></i> + 0.02&thinsp;<i>S<sub>v</sub></i></div>
-<p>We adjust the predicted pixels toward that target. Each VAE encodes its own prediction before and after correction. We scale and cap the difference, add it to that branch’s clean latent estimate, then let each sampler take its next step. The target changes as the two predictions evolve.</p>
+<p>We pull each prediction toward that target, re-encode it with its own VAE, and add the change in latent, scaled and capped, back into that model’s clean estimate before it takes its next step. Because the target is rebuilt from both predictions every time, neither the picture nor the sound is fixed in advance. They converge on something both models can live with.</p>
 <details><summary>Correction rule and sampling schedule</summary>
-<p>For each branch <i>x</i>, let <i>E</i> be its encoder, <i>u</i> its decoded prediction, and <i>u′</i> the corrected version. We update the predicted clean latent by a bounded amount.</p>
+<p>For each branch <i>x</i>, let <i>E</i> be its encoder, <i>u</i> its decoded prediction and <i>u′</i> the corrected version. The change to the predicted clean latent is scaled by a gain <i>g</i> and capped at an RMS of ρ:</p>
 <div class="math small">d = g [E(u′) − E(u)]<br>Δz = d ρ / max(ρ, RMS(d))<br>ẑ′ = ẑ + Δz</div>
-<p>For the tiger, the video gain is 1 and the audio gain is 0.25. Both latent root-mean-square (RMS) caps are 0.5. The video proposal uses up to 12 gradient steps through the readout with a 0.25 pixel RMS bound. The audio proposal adjusts each pixel’s channel mean to match the target within the valid RGB range.</p>
-<p>Wan uses an Euler update and Auffusion uses DDIM. In the tiger run, audio updates begin on step 14. The sampler checks for feedback every third zero-based step starting halfway through, plus the final step. That gives nine corrections. The pig run starts checking at 40% and allows larger video corrections.</p>
+<p>For the tiger, the video gain is 1, the audio gain is 0.25 and both caps are 0.5. The corrected video comes from up to 12 gradient steps through the readout, bounded to 0.25 RMS in pixel space. The corrected audio simply shifts each pixel’s channel mean to match the target while staying in the valid RGB range.</p>
+<p>Wan takes Euler steps and Auffusion takes DDIM steps. Auffusion joins at step 14, once its noise level matches Wan’s. From the halfway point we apply feedback every third step, plus the final step, for nine corrections in total. Some later scenes, like the pig, start feedback at 40% and allow larger video corrections.</p>
 </details>
 </div></div>
 <div class="split technical"><h3>Reading sound from frames</h3>
-<div class="bodycopy"><p>We decode the last Wan latent and save 16-bit frames. The tiger run drops the first of 125 frames to remove an opening artifact. Only the retained pixels and fixed timing enter audio reconstruction. We discard the audio model’s prediction for playback.</p>
+<div class="bodycopy"><p>Once sampling finishes, we decode Wan’s final latent and save the frames at 16 bits. We drop the first of the 125 frames, which tends to carry an artifact. From here on the audio model is out of the picture: the soundtrack comes only from these pixels and the frame rate.</p>
 <ol class="math-list">
-<li><strong>Reduce each frame.</strong> Take the mean of red, green and blue, then average 2 × 2 blocks. Each 896 × 512 frame gives 448 columns and 256 frequency rows.</li>
-<li><strong>Join in time.</strong> Lay 124 frames side by side. The resulting 55,552 columns span 4.96 seconds.</li>
-<li><strong>Filter across boundaries.</strong> At 25 fps we have 11,200 columns per second. The vocoder expects 100. Apply a 2,241-tap Kaiser low-pass filter across the full sequence, then keep every 112th column. That leaves 496.</li>
-<li><strong>Synthesize once.</strong> Map brightness to log-mel magnitudes, reverse the frequency rows for the model and run HiFi-GAN on the entire spectrum. It produces 79,360 samples at 16 kHz.</li>
+<li><strong>Reduce each frame.</strong> Average the red, green and blue channels, then average 2 × 2 blocks. Each 896 × 512 frame becomes 448 time columns by 256 frequency rows.</li>
+<li><strong>Join in time.</strong> Place the 124 frames side by side to get one strip of 55,552 columns covering 4.96 seconds.</li>
+<li><strong>Filter across boundaries.</strong> The strip has 11,200 columns per second, but the vocoder expects 100. We run a 2,241-tap Kaiser low-pass filter along the whole strip, ignoring frame boundaries, and keep every 112th column, which leaves 496.</li>
+<li><strong>Synthesize once.</strong> Map brightness to log-mel magnitude, flip the frequency axis into the order HiFi-GAN expects, and run the vocoder once over the full spectrogram to get 79,360 samples at 16 kHz.</li>
 </ol>
 <details><summary>Color, speech and playback files</summary>
-<p>For color, we round Wan’s RGB values to 16 bits while enforcing R + G + B = 3 × gray at every pixel. This preserves the original grayscale signal. We map normalized brightness <i>b</i> to ln(10<sup>−5</sup>) + <i>b</i> [ln(200) − ln(10<sup>−5</sup>)].</p>
-<p>For the professor, a reference photo guides Wan and Grad-TTS replaces Auffusion. The frame readout is reduced to 80 mel bands and resampled to 428 columns for the speech HiFi-GAN at 22.05 kHz. The decoder receives neither the sentence nor the photo.</p>
-<p>The pig clip trims one additional frame at the end and runs for 4.92 seconds. The other six run for 4.96 seconds. The gallery pairs compressed MP4s with the saved spectrograms. Exact reconstruction requires <a href="https://github.com/videos-that-sound/videos-that-sound/releases/tag/v0.3.0-color">lossless color frames</a> or the <a href="https://github.com/videos-that-sound/videos-that-sound/releases/tag/v0.1.0">grayscale originals</a>.</p>
+<p>Wan actually generates color; at first we only exported the grayscale mean. Since the decoder only ever looks at that mean, any two colors with the same mean sound identical. To the vocoder, (0.6, 0.3, 0.3) and (0.4, 0.4, 0.4) are the same pixel, so color costs nothing in audio. The only catch is rounding, so when we save 16-bit RGB we force R + G + B = 3 × gray at every pixel. Brightness <i>b</i> in [0, 1] maps to the log-mel value ln(10<sup>−5</sup>) + <i>b</i> [ln(200) − ln(10<sup>−5</sup>)].</p>
+<p>For the professor, Wan is conditioned on a reference photo and Grad-TTS, a text-to-speech diffusion model, takes Auffusion’s place. The readout is reduced to the 80 mel bands Grad-TTS uses and resampled to 428 columns for its 22.05 kHz HiFi-GAN. The decoder never sees the sentence or the photo.</p>
+<p>The pig loses one extra frame at the end and runs 4.92 seconds; the others run 4.96. The players on this page use compressed MP4s, so decoding their frames gets you close to the original audio but not bit-exact. Exact reconstruction needs the lossless 16-bit frames, which we publish separately.</p>
 </details></div></div>
 </section>
 <section class="chapter" id="iterations">
-<div class="eyebrow">03 &nbsp; Iterations</div><h2>What changed between runs</h2>
-<p class="lead summary">We first tried to make a picture move. The harder problem turned out to be deciding how much sound one frame should represent.</p>
+<div class="eyebrow">03 &nbsp; Iterations</div><h2>How we got here</h2>
+<p class="lead summary">Our first instinct was to make a picture move. It took a few failures to see that the real question was how much sound a single frame should carry.</p>
 <article class="trial">
 <div class="bodycopy">
 <div class="tiny">Attempt 01</div><h3>Shifting a still image</h3>
-<p>We shifted the previous image latent, added noise and denoised again. We encouraged the overlapping region to stay close to the previous frame and tried anchoring it to the first image.</p>
-<p>Details stayed similar, but the subject and background slid together. The constraint rewarded copying the scene. It gave us a pan when we wanted wheels to turn and jaws to open.</p>
-<p class="direction"><strong>Next</strong> Give the model a motion prior and an explicit path through the scene.</p>
+<p>Generating every frame independently with the Images That Sound recipe gave us flickering pictures and even worse sound, so our first fix was to make each frame a small step from the last. We shifted the previous frame’s latent, added some noise and denoised again, with a penalty that kept the overlapping region close to the previous frame. One variant also anchored everything to the very first frame.</p>
+<p>That kept details consistent, but the subject and the background slid along together. The constraint rewarded copying the scene, so we got a camera pan when we wanted wheels turning and jaws opening.</p>
+<p class="direction"><strong>Next</strong> Give the model a real sense of motion and an explicit path through the scene.</p>
 </div>
 <figure>
 <div class="pan-box"><img src="archive/images-that-sound-stage1/results/train/image.png" alt="Original train spectrogram"><div id="window"></div></div>
 <div class="pan-crops" aria-hidden="true"><div></div><div></div><div></div></div>
 <div class="row pan-range"><span>Start</span><input id="pan" type="range" aria-label="Move the crop through the still train" min="0" max="100" value="45"><span>End</span></div>
-<figcaption>Illustration using our still train. Drag to compare three nearby crops. The original pan experiment was not archived.</figcaption>
+<figcaption>An illustration using our still train: drag the slider to compare three neighboring crops. We didn’t keep the original pan outputs.</figcaption>
 </figure></article>
 <article class="trial">
 <div class="bodycopy">
 <div class="tiny">Attempt 02</div><h3>Adding motion and depth</h3>
-<p>AnimateDiff let neighboring frames influence one another. We rendered depth maps along a 3D car path and used ControlNet to guide the shape. The car moved, but its roof and wheels changed during the pass.</p>
-<p>Each native frame encoded 4.8 seconds of sound and advanced just 0.16 seconds. The overlapping regions disagreed. Crossfading separate waveforms softened the joins but left contradictory information in the pixels.</p>
-<p class="direction"><strong>Next</strong> Use a video model and assign each frame a single place on the audio timeline.</p>
+<p>AnimateDiff adds a motion module to an image model so that neighboring frames are denoised together. To give the car somewhere to go, we rendered depth maps along a 3D path and fed them through a depth ControlNet. The car does move, but watch closely and its roof and wheels change shape partway through the pass.</p>
+<p>The sound was the bigger problem. Each frame was still a full Images That Sound spectrogram covering 4.8 seconds of audio, yet consecutive generated frames were only 0.16 seconds apart. Neighbors had to agree on almost all of their sound, and they didn’t. We crossfaded the waveforms to hide the joins, but the pixels themselves still contradicted each other.</p>
+<p class="direction"><strong>Next</strong> Switch to a real video model, and give each frame exactly one place on the audio timeline.</p>
 </div>
 <figure><video class="archive" id="car" controls preload="metadata" playsinline poster="assets/iterations/car-poster.jpg" aria-label="Archived car experiment with crossfaded sound"></video>
-<figcaption>Early car, 10.24 s. Watch the roofline as the car turns. The <a href="https://github.com/videos-that-sound/videos-that-sound/tree/main/archive/unsuccessful-image-diffusion-car">pilot record</a> reports 0.788 natural-log units of aligned spectral error across displayed frames. Perfect agreement would give zero.</figcaption></figure>
+<figcaption>The early car, 10.24 s. Watch the roofline as it turns. Where neighboring frames’ windows overlapped, their log-mel values differed by 0.788 on average after alignment; consistent frames would give zero.</figcaption></figure>
 </article>
 <article class="trial">
 <div class="bodycopy">
 <div class="tiny">Attempt 03</div><h3>Making the clocks agree</h3>
-<p>We switched to Wan for motion. Instead of treating every frame as a complete spectrogram, we shrank the frames, joined them horizontally, and filtered the whole strip down to the vocoder’s time scale.</p>
-<p>Now each frame advances the audio by 40 ms. The filter and vocoder still see across boundaries. This solved the duration mismatch, but gave us no guarantee that the brightness of a moving train would sound like one.</p>
-<p class="direction"><strong>Next</strong> Test how much of an independent sound prediction we could mix into a finished scene.</p>
+<p>We switched to Wan2.2 for motion and rethought the time mapping. Rather than treating every frame as a complete spectrogram, we shrink the frames, line them up side by side and filter the whole strip down to the vocoder’s time scale.</p>
+<p>Now each frame moves the audio forward by 40 ms, and because the filter spans frame boundaries, the soundtrack has no seams. That fixed the duration mismatch outright. What it didn’t give us was any reason for a moving train’s brightness to actually sound like a train.</p>
+<p class="direction"><strong>Next</strong> See how much of a separately generated sound we could blend into a finished video.</p>
 </div>
 <figure>
 <div class="timing">
@@ -229,15 +236,15 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <div class="joined"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div>
 <div class="axis"><span>0 ms</span><span>240 ms</span></div>
 </div>
-<figcaption>Different time scales. The top three windows share most of their content. Below, six frames contribute 24 time columns to a single spectrum.</figcaption>
+<figcaption>Two time scales. On top, each car frame covers a long window that it mostly shares with its neighbors. Below, six frames contribute 24 columns to one continuous spectrogram.</figcaption>
 </figure>
 </article>
 <article class="trial">
 <div class="bodycopy">
 <div class="tiny">Attempt 04</div><h3>Blending finished outputs</h3>
-<p>We generated a train and its sound independently, expanded the spectrogram to the video’s time grid and blended the pixels. Try increasing the spectrum’s share from 25% to 75%.</p>
-<p>At 25%, trees and rails still dominate the brightness that the vocoder hears. At 75%, the sound follows the intended spectrum more closely, but the train contributes just a quarter of its original contrast.</p>
-<p class="direction"><strong>Next</strong> Move the sound constraint inside denoising so the video can adapt. The <em>Joint</em> tab shows the eventual two-model result.</p>
+<p>The obvious baseline is to generate the train and its sound separately, stretch the spectrogram onto the video’s time grid and blend the pixels. Use the buttons to raise the spectrogram’s share from 25% to 75%.</p>
+<p>Neither end works. At 25%, the trees and rails still dominate the brightness, and the vocoder hears them as noise. At 75%, the sound gets closer to the intended spectrogram, but the train is left with a quarter of its original contrast.</p>
+<p class="direction"><strong>Next</strong> Move the sound constraint inside denoising so the video has a chance to adapt. The <em>Joint</em> tab shows where we ended up.</p>
 </div>
 <figure id="comparePlayer"><div class="variant" role="group" aria-label="Train comparison"><button aria-pressed="true">25%</button><button aria-pressed="false">50%</button><button aria-pressed="false">75%</button><button aria-pressed="false">Joint</button></div>
 <video class="archive" controls playsinline preload="metadata" id="blend" poster="demos/baselines/train-overlay-025-poster.png" aria-label="Train with 25 percent spectrum overlay"></video>
@@ -246,46 +253,48 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 </article><article class="trial">
 <div class="bodycopy">
 <div class="tiny">Attempt 05</div><h3>Holding the spectrogram fixed</h3>
-<p>We also tried steering only the video model. We chose one spectrogram in advance. For frame <i>k</i>, we constrained the mean brightness of row <i>y</i> to follow the value at row <i>y</i>, column <i>k</i> of that spectrum. Wan could arrange detail within each row as it denoised.</p>
-<p>The constraint left room for texture, but every frame still had to fit a fixed brightness profile. If a bright stripe cut across a dark train, only the picture could adapt. The spectrum could never respond to the scene.</p>
-<p class="direction"><strong>Final change</strong> Recompute the target from both predictions and feed a bounded correction to each model. The final readout also keeps four time columns per frame instead of one.</p>
+<p>We also tried steering only the video. We picked a spectrogram in advance and required the average brightness of row <i>y</i> in frame <i>k</i> to match the value at row <i>y</i>, column <i>k</i> of that spectrogram. Wan was free to arrange detail along each row however it liked.</p>
+<p>That left room for texture, but every frame still had to hit a fixed brightness profile. When a bright stripe crossed a dark train, only the picture could give way, because the sound had no chance to respond to the scene. The audio also came out worse than with two-way feedback.</p>
+<p class="direction"><strong>Final change</strong> Rebuild the target from both predictions on every feedback step and send a bounded correction to each model. We also gave each frame four time columns instead of one.</p>
 </div>
 <figure><div class="stand-in">Illustration only · 50% overlay</div>
 <video class="archive" id="fixed" controls preload="metadata" playsinline poster="demos/baselines/train-overlay-050-poster.png" aria-label="Illustrative 50 percent overlay, used in place of the lost fixed-spectrogram run"></video>
-<figcaption>The original clip was lost. We reuse the 50% blend to illustrate the visible effect of imposing a spectrum. The measurements below apply only to the recorded comparisons.</figcaption>
+<figcaption>We lost the original clip, so the 50% blend stands in here to show what imposing a spectrogram looks like. The numbers below only cover the comparisons we actually recorded.</figcaption>
 </figure>
 </article>
 </section>
 <section class="chapter" id="results"><div class="eyebrow">04 &nbsp; Results</div>
 <h2>How much of the train survives?</h2>
-<p class="lead summary">We held the prompts, initial noise, 50 steps and frame decoder fixed. For the three overlays we disabled feedback and varied the spectrum’s share of the final pixel mix. Each soundtrack was decoded from its own frames.</p>
+<p class="lead summary">To keep the comparison fair, we held everything fixed: the prompts, the initial noise, the 50 steps and the decoder. For the overlays we switched feedback off and varied only how much spectrogram went into the final pixels. Every soundtrack was decoded from its own frames.</p>
 <figure class="compare">
 <div class="compare-grid">
 <article><img alt="25 percent overlay" src="demos/baselines/train-overlay-025-poster.png"><h3>25% overlay</h3><div><strong>0.125</strong><small>CLAP</small></div><div class="bar"><i style="width:25%"></i></div><span>RMSE &nbsp; 0.29370</span></article>
 <article><img alt="50 percent overlay" src="demos/baselines/train-overlay-050-poster.png"><h3>50% overlay</h3><div><strong>0.131</strong><small>CLAP</small></div><div class="bar"><i style="width:26.2%"></i></div><span>RMSE &nbsp; 0.19584</span></article>
 <article><img alt="75 percent overlay" src="demos/baselines/train-overlay-075-poster.png"><h3>75% overlay</h3><div><strong>0.262</strong><small>CLAP</small></div><div class="bar"><i style="width:52.4%"></i></div><span>RMSE &nbsp; 0.09799</span></article>
 <article><img alt="Joint generation" src="assets/iterations/joint-frame.jpg"><h3>Joint generation</h3><div><strong>0.399</strong><small>CLAP</small></div><div class="bar"><i style="width:79.8%"></i></div><span>RMSE &nbsp; —</span></article>
-</div><figcaption>Retained frame 62 at 2.48 seconds. CLAP measures audio similarity to the train caption. Spectrum RMSE measures deviation from the independent audio spectrum. The joint target evolves, so that error has no direct equivalent. <a href="https://github.com/videos-that-sound/videos-that-sound/blob/main/docs/overlay-vs-joint.md">Comparison protocol</a></figcaption></figure>
-<div class="split technical"><h3>What the tests establish</h3>
-<div class="bodycopy"><p>The joint train scored higher than all three overlays on caption similarity. Independent audio without a picture constraint scored higher still, at <strong>0.596</strong>. This single scene shows the cost of making sound recoverable from a moving image. It cannot establish a general advantage in sound quality.</p>
-<p>For a separate reconstruction test, we extracted only the lossless grayscale train frames and decoded them on CPU. All <strong>79,360 samples matched</strong> the archived float waveform exactly in the tested environment. This checks where the sound came from. Listening and watching still matter for judging realism and timing.</p>
-<details><summary>Inputs, compute and scope of evaluation</summary><p>We used frozen pretrained weights, hand-written visual and audio prompts, and seeded noise. The professor also used one supplied image and scripted text. No new training set was needed. On one 48 GB RTX A6000, the original five-second runs took about 17–19 minutes each.</p><p>We inspected motion, identity and flicker, listened for recognizable events, and measured spectral disagreement in the early car run. The controlled train comparison tests overlay strength. The proposed temporal-constraint sweep and direct concatenation versus crossfade test remain open. We did not run a blind listening study or a matched independent-frame benchmark.</p></details></div></div>
+</div><figcaption>Frame 62 (2.48 s) from each clip. CLAP scores how well the decoded audio matches the train caption, and RMSE measures how far the spectrum drifts from the independently generated audio. The joint run’s audio target moves during generation, so it has no RMSE counterpart.</figcaption></figure>
+<div class="split technical"><h3>What this does and doesn’t show</h3>
+<div class="bodycopy"><p>The joint train beats all three overlays on CLAP, but the comparison needs some context. The train’s audio generated on its own, with no picture to satisfy, scores higher still at <strong>0.596</strong>. Hiding sound in a moving image costs audio quality. What joint generation buys is a better trade between a watchable scene and a recognizable sound than blending can manage, at least on this scene.</p>
+<p>We also wanted proof that the sound really comes from the pixels. Starting from nothing but the lossless train frames, our CPU decoder reproduced <strong>all 79,360 samples</strong> of the archived waveform exactly. That settles where the sound comes from, not whether it sounds good. For that, you have to watch and listen.</p>
+<p>Generation is reproducible too. Rerunning the tiger from a clean checkout gave a bit-identical final latent, all 124 frames and the same waveform. The run took 16.5 minutes and about 27 GiB of memory on one RTX A6000.</p>
+<details><summary>How the overlay comparison was run</summary><p>The independent run used the same prompts, seeds and initial noise as the joint train, with every feedback step switched off. We stretched its finished spectrogram onto the video’s time grid, composited (1 − α) × video + α × spectrum for α = 0.25, 0.5 and 0.75, saved 16-bit frames and decoded them exactly like the joint result.</p><p>There is a subtlety here. Brightness encodes log magnitude, so blending pixels multiplies magnitudes. The result behaves like a geometric mixture of two spectra rather than two recordings played together, and any brightness in the scene turns into sound.</p><p>As a sanity check, compositing at α = 1, with no scene at all, gives a spectrum RMSE of just 0.00267 and an envelope correlation of 0.996. Resampling and filtering cost almost nothing, so nearly all of the overlay error comes from the picture.</p></details>
+<details><summary>Inputs, compute and scope of evaluation</summary><p>Everything runs on frozen pretrained weights, hand-written prompts and seeded noise. The professor also uses one reference image and a scripted sentence. We didn’t need a training set. Each five-second clip took 17–19 minutes on one 48 GB RTX A6000.</p><p>Our evaluation is modest. We judged motion, identity and flicker by eye, listened for recognizable events, measured spectral disagreement in the early car run and ran the controlled overlay comparison on the train. We haven’t yet run the temporal-constraint sweep or the concatenation-versus-crossfade test from our proposal. We also haven’t done a blind listening study or a benchmark across many scenes.</p></details></div></div>
 </section>
-<section class="chapter"><div class="eyebrow">05 &nbsp; Limitations &amp; future work</div><div class="split">
+<section class="chapter" id="limitations"><div class="eyebrow">05 &nbsp; Limitations &amp; future work</div><div class="split">
 <h2>Where the illusion breaks</h2><div class="bodycopy">
-<p>Stripes and brightness pulses expose the spectrogram, especially on the pig’s fence. The wave sounds closer to broadband noise than a distinct breaker. The professor’s speech is synthetic, and the model does not enforce lip synchronization. Matching duration alone cannot place a growl at the instant a jaw opens.</p>
-<p><strong>Next experiment.</strong> Hold the tiger and train prompts and seeds fixed, vary feedback onset and cap separately, and measure frame-to-frame brightness changes alongside caption similarity. Then compare a marked jaw opening or wheel beat with the audio envelope and ask blinded listeners to judge timing.</p>
+<p>The illusion has visible seams. Horizontal stripes and pulsing brightness give the spectrogram away, especially on the pig’s fence. The wave sounds more like broadband noise than a breaking wave. The professor’s speech is synthetic, and nothing enforces lip sync. More generally, matching the clip’s duration doesn’t line a growl up with the moment the jaw opens, so timing is left to the prompts and to luck.</p>
+<p><strong>Next experiment.</strong> We would hold the tiger and train prompts and seeds fixed and sweep feedback onset and cap strength separately, measuring frame-to-frame flicker alongside CLAP. After that, we would compare a clear event like a jaw opening or a wheel beat against the audio envelope, and have listeners judge the timing without knowing which condition they’re hearing.</p>
 </div></div></section>
 <section class="chapter" id="conclusion"><div class="eyebrow">06 &nbsp; Conclusion</div><div class="split">
 <h2>What we built</h2><div class="bodycopy">
-<p class="lead">We built a system that generates short videos and recovers their <strong>entire soundtrack from the video frames alone.</strong></p>
-<p>Our generator takes two descriptions, one for what to see and one for what to hear. For the tiger, we asked for a head lifting and jaws opening, paired with “tiger growling”. Wan and Auffusion guide each other as they generate the scene. The result is a sequence of color frames whose brightness also carries the growl.</p>
-<p>Our decoder reads those frames in order, turns their brightness into one spectrogram and synthesizes the sound. It needs no prompts, audio track or saved audio latent. In the train test, the decoder recovered all 79,360 audio samples exactly from 124 lossless frames and their timing.</p>
-<h3 style="margin:28px 0 20px">Our contributions beyond <em>Images That Sound</em></h3>
+<p class="lead">We built a system that generates short videos whose <strong>entire soundtrack can be recovered from the frames alone.</strong></p>
+<p>You give it two prompts, one for what to see and one for what to hear. For the tiger, we asked for a head lifting and jaws opening wide, paired with “tiger growling”. Wan and Auffusion steer each other as the scene forms. Out comes a set of color frames whose brightness also carries the growl.</p>
+<p>Decoding needs nothing but those frames and their frame rate: no prompts, no audio track, no saved latent. On the train, the decoder rebuilt all 79,360 samples exactly from 124 lossless frames.</p>
+<h3 style="margin:28px 0 20px">What’s new compared to <em>Images That Sound</em></h3>
 <div class="numbered">
-<p><strong>A video-to-sound time mapping.</strong> Four spectrogram columns per frame keep the sound aligned to video duration, with filter context across frame boundaries.</p>
-<p><strong>Feedback between incompatible models.</strong> We compare decoded predictions, then return bounded changes through each model’s own encoder without retraining either model.</p>
-<p><strong>A verifiable export.</strong> We preserve the grayscale signal in native color and test whether a fresh decode from saved pixels reproduces the soundtrack.</p>
+<p><strong>A time mapping for video.</strong> Each frame owns four columns of one continuous spectrogram, and the readout filters across frame boundaries, so the soundtrack lines up with the video and has no seams.</p>
+<p><strong>Feedback between models that don’t share a latent.</strong> We compare the two models’ decoded predictions and send bounded corrections back through each one’s own encoder, without retraining either.</p>
+<p><strong>A soundtrack you can verify.</strong> The color export preserves the grayscale signal exactly, and decoding the saved pixels from scratch reproduces the published audio.</p>
 </div></div></div></section>
 <section id="references" class="chapter">
 <div class="eyebrow">07 &nbsp; References</div>
@@ -293,14 +302,16 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <div class="refs">
 <a href="https://ificl.github.io/images-that-sound/">Images That Sound <span>Chen, Geng &amp; Owens · NeurIPS 2024</span></a>
 <a href="https://dangeng.github.io/visual_anagrams/">Visual Anagrams <span>Geng et al. · CVPR 2024</span></a>
-<a href="https://github.com/Wan-Video/Wan2.2">Wan2.2-TI2V-5B <span>Video generation</span></a>
-<a href="https://github.com/happylittlecat2333/Auffusion">Auffusion <span>Text-to-audio diffusion</span></a>
-<a href="https://github.com/jik876/hifi-gan">HiFi-GAN <span>Waveform synthesis</span></a>
-<a href="https://github.com/huawei-noah/Speech-Backbones/tree/7782c7a223dd25df47b4538698ee9756774e2924/Grad-TTS">Grad-TTS <span>Speech synthesis</span></a>
-<a href="https://github.com/guoyww/AnimateDiff">AnimateDiff <span>Motion adapter</span></a>
-<a href="https://github.com/lllyasviel/ControlNet">ControlNet <span>Depth conditioning</span></a>
-<a href="https://github.com/LAION-AI/CLAP">CLAP <span>Audio and text similarity</span></a>
-<a href="https://github.com/videos-that-sound/videos-that-sound">Videos That Sound <span>Code, prompts, releases &amp; validation</span></a>
+<a href="https://arxiv.org/abs/2112.10752">Stable Diffusion (latent diffusion) <span>Rombach et al. · CVPR 2022</span></a>
+<a href="https://github.com/Wan-Video/Wan2.2">Wan2.2-TI2V-5B <span>Wan Team, Alibaba · 2025</span></a>
+<a href="https://github.com/happylittlecat2333/Auffusion">Auffusion <span>Xue et al. · 2024</span></a>
+<a href="https://github.com/jik876/hifi-gan">HiFi-GAN <span>Kong, Kim &amp; Bae · NeurIPS 2020</span></a>
+<a href="https://github.com/huawei-noah/Speech-Backbones/tree/7782c7a223dd25df47b4538698ee9756774e2924/Grad-TTS">Grad-TTS <span>Popov et al. · ICML 2021</span></a>
+<a href="https://github.com/researchmm/MM-Diffusion">MM-Diffusion <span>Ruan et al. · CVPR 2023</span></a>
+<a href="https://github.com/guoyww/AnimateDiff">AnimateDiff <span>Guo et al. · ICLR 2024</span></a>
+<a href="https://github.com/lllyasviel/ControlNet">ControlNet <span>Zhang, Rao &amp; Agrawala · ICCV 2023</span></a>
+<a href="https://github.com/LAION-AI/CLAP">CLAP <span>Wu et al. · ICASSP 2023</span></a>
+<a href="https://github.com/videos-that-sound/videos-that-sound">Our code <span>Configs, prompts and lossless frames</span></a>
 </div></div></section>
 </div></main>
 <footer class="wrap row"><a href="#overview" class="brand"><svg><use href="#logo"/></svg>Videos That Sound</a><a href="#overview">Back to top ↑</a></footer>
@@ -339,7 +350,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 addEventListener('scroll',markNav,{passive:true});
 let selected=0,frameId=0,walkAudio=null;
-const captions=['The engine grows larger as the wheels turn. Listen for the rhythm of the rails.','Watch the horizontal bands change as the tiger opens its jaws.','The birds turn and flutter. Their wings blur near the edge of the frame.','The engine rises as the car approaches. The rear leaves the frame on the pass.','The pig sniffs in place. Brightness pulses across the fence and its face.','Synthetic speech from Grad-TTS with a generic voice. The person shown did not record this line.','Grayscale export. The breaking wave is visible, but the sound is hard to distinguish from noise.'];
+const captions=['The engine grows as the wheels turn. Listen for the rhythm of the rails.','Watch the horizontal bands shift as the tiger opens its jaws.','The birds turn and flutter, and their wings blur near the edge of the frame.','The engine note rises as the car approaches, and its rear leaves the frame on the pass.','The pig sniffs in place while brightness pulses across the fence and its face.','Synthetic speech from Grad-TTS in a generic voice. The person shown never said this line.','You can see the wave break, but the sound is hard to tell apart from noise.'];
 const titles=['Steam train','Tiger','Forest birds','Racing car','Pigs','Professor · Synthetic','Ocean wave'];
 function mediaURL(i){return 'demos/color/'+demos[i].id+'.mp4'}
 function clock(t){return '0:0'+Math.floor(t)}
@@ -420,7 +431,7 @@ const samples=all('.samples button').map(btn=>{
 const pan=$('#pan');all('.pan-crops div').forEach(el=>el.style.backgroundImage='url('+$('.pan-box img').src+')');
 pan.oninput=()=>{const x=pan.value*.73;$('#window').style.left=(x+13.5)*.56+'%';all('.pan-crops div').forEach((el,i)=>el.style.backgroundPosition=(x+i*13.5)+'% center')};pan.oninput();
 const comparison=$('#blend'),variants=['train-overlay-025','train-overlay-050','train-overlay-075','joint'];
-const notes=['25% spectrum. The train stays distinct, but the rails and trees interfere with the recovered sound.','50% spectrum. Look at the falling contrast along the engine’s front edge.','75% spectrum. Horizontal lines dominate the scene. Listen for a clearer train rhythm.','Joint generation. The train is easier to see than in the 75% blend. Bright bands remain visible.'];
+const notes=['25% spectrogram. The train is still clear, but the rails and trees bleed into the sound.','50% spectrogram. Watch the contrast drain from the front of the engine.','75% spectrogram. Horizontal lines take over the scene, but the train rhythm is clearer.','Joint generation. The train is easier to see than in the 75% blend, though bright bands remain.'];
 function showVariant(i,initial=false){
  const play=!comparison.paused,t=comparison.ended?0:comparison.currentTime;
  comparison.pause();comparison.poster=all('.compare-grid img')[i].src;
@@ -447,11 +458,11 @@ $('#showPrompts').onclick=()=>{stop();result.pause();modal.showModal()};
 modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()});
 const stops=[0,3.5,10,21,27,32],accent='#ff7648',muted='#babbb4',light='#faf9f5';
 const copy=[
- ['Two prompts and two noise inputs','Wan receives the camera, pose and motion instructions. Auffusion receives just two words. Each model starts with its own noise. Open Full prompts to read the exact inputs.'],
- ['Predict a clean scene','Wan refines a whole video. Auffusion begins once its noise schedule lines up with Wan’s. At first the models work independently, giving the tiger time to take shape.'],
- ['Share a target','Read the video as a spectrum. Mix 2% of that readout with 98% of the audio prediction. On each highlighted step, correct both predictions and feed the capped encoding differences back to their own latents.'],
- ['Read the final pixels','Decode the last video latent, drop the first frame and average 2 × 2 blocks. Join all 124 frames, filter across the joins and keep every 112th column. The audio latent is no longer needed.'],
- ['The final tiger video','HiFi-GAN converts all 496 log-mel columns into a single waveform. The orange cursor follows the growl reconstructed from the same 124 frames you see here.']
+ ['Two prompts, two kinds of noise','Wan gets a detailed description of the camera, pose and motion. Auffusion gets just two words. Each starts from its own random noise. Open Full prompts to read the exact inputs.'],
+ ['Predict a clean scene','Wan refines the whole video at once. Auffusion joins when its noise level catches up with Wan’s, and for the first steps the two work independently so the tiger can take shape.'],
+ ['Share a target','Read the predicted video as a spectrogram and mix 2% of it with 98% of the audio prediction. On each highlighted step, both predictions are pulled toward that target and the capped changes go back into their own latents.'],
+ ['Read the final pixels','Decode the final video, drop the first frame and average 2 × 2 blocks. Join all 124 frames, filter across the joins and keep every 112th column. The audio model’s output is no longer needed.'],
+ ['The final tiger video','HiFi-GAN turns all 496 log-mel columns into one waveform. The orange cursor follows the growl rebuilt from the same 124 frames you are watching.']
 ];
 let t=0,running=false,raf=0,start,stage=-1,lastStep=-1;
 const loadImage=src=>{const i=new Image();i.src=src;i.onload=()=>{if(!running)draw()};return i};
