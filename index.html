@@ -22,12 +22,12 @@ h1{font-size:clamp(52px,6.6vw,90px);letter-spacing:-.073em;font-weight:690;line-
 .player{width:100%;aspect-ratio:2.56;background:#202020;position:relative;overflow:hidden;border-radius:17px;isolation:isolate;color:white;box-shadow:0 2px 4px #332f2614}.player video,.player .poster,.spectral,.shade,.screen-btn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center var(--focus,50%)}.player video{background:#121211}.player:fullscreen,.player:-webkit-full-screen{width:100%;height:100%;border-radius:0}.player:fullscreen video,.player:fullscreen .poster,.player:-webkit-full-screen video,.player:-webkit-full-screen .poster{object-fit:contain;background:black}.shade{pointer-events:none;background:linear-gradient(180deg,#080a0d66,transparent 30%,transparent 65%,#08090ace)}.spectral{background:#161618}.spectral img{width:100%;height:100%;object-fit:fill}.cursor{position:absolute;top:0;bottom:0;width:2px;background:#ff6237;box-shadow:0 0 0 1px #0e0a0940;pointer-events:none}.screen-btn{display:grid;place-items:center}.disc{width:70px;height:70px;color:#161616;display:grid;place-items:center;border-radius:50%;background:#fffc;backdrop-filter:blur(12px);box-shadow:0 4px 16px #0002;transition:transform .2s,background .2s}.screen-btn:hover .disc{transform:scale(1.05);background:#fff}.disc svg{width:30px;height:30px;margin-left:3px}.playing .disc{display:none}.corner{position:absolute;top:21px;left:24px;right:21px;justify-content:space-between;pointer-events:none}.scene{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.03em;font-size:18px;text-shadow:0 1px 5px #0005}.scene .number{font:500 12px var(--mono);letter-spacing:.04em;color:#fffe}.scene b{width:1px;height:16px;background:#fff7}.switch{pointer-events:auto;padding:4px;border-radius:30px;background:#17181789;backdrop-filter:blur(14px);border:1px solid #fff3;font-size:13px;font-weight:540;letter-spacing:-.02em}.switch button{gap:7px;padding:6px 13px;letter-spacing:inherit;border-radius:22px;color:#fff;transition:background .2s}.switch svg{width:16px;height:16px}.switch [aria-pressed=true]{background:var(--paper);color:var(--ink)}.switch [aria-pressed=false]:hover{background:#ffffff21}
 .controls{position:absolute;inset:auto 23px 17px;gap:17px}.ctl{display:grid;place-items:center;width:28px;height:40px;flex:none}.ctl:hover{color:#ff9a75}.ctl svg{width:22px;height:22px}.stamp{font:500 13px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}.stamp span{opacity:.76}.progress{position:relative;flex:1;height:44px;min-width:30px}.progress canvas,.progress input{width:100%;height:100%;position:absolute;inset:0}.progress input{opacity:0;cursor:pointer;margin:0}.progress:focus-within{outline:2px solid #fff;border-radius:3px}.error{position:absolute;left:50%;top:68%;transform:translateX(-50%);background:black;color:white;padding:4px 10px}
 .reel{display:grid;grid-template-columns:repeat(7,1fr);gap:15px;margin:21px 2px 0}.reel button{font-size:14px;font-weight:530;letter-spacing:-.018em;color:#595852}.reel img{width:100%;aspect-ratio:1.78;object-fit:cover;border-radius:9px;margin:0 0 8px;transition:filter .2s}.reel button:hover img{filter:brightness(1.09)}.reel button[aria-pressed=true] img{outline:2px solid var(--accent);outline-offset:3px}.reel button[aria-pressed=true]{color:var(--orange);font-weight:650}.reel button[aria-pressed=true]:before{content:none}
-.demo-note{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--rule);margin-top:24px;padding:19px 0 38px;font-size:14px}.demo-note svg{margin-top:1px;color:var(--orange)}.demo-note p{flex:1}.demo-note .text-link{font-weight:530;white-space:nowrap;margin-left:15px}.demo-note #note{display:block;color:var(--muted)}
+.demo-note{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--rule);margin-top:24px;padding:19px 0;font-size:14px}.demo-note svg{margin-top:1px;color:var(--orange)}.demo-note p{flex:1}.demo-note .text-link{font-weight:530;white-space:nowrap;margin-left:15px}.demo-note #note{display:block;color:var(--muted)}
 @media(max-width:950px){:root{--page:91vw}.nav-wrap{gap:15px}nav{gap:18px;margin-right:0}.brand{font-size:16px;gap:7px}.gh{padding:6px 12px}.player{aspect-ratio:2.25}.reel{gap:12px}.reel button{font-size:13px}.intro{padding:42px 10px 30px}.intro p{max-width:70vw;margin:auto}.controls{gap:12px}}
 @media(max-width:800px){.nav-wrap{height:61px}.menu{display:block;padding:7px 0 7px 6px}.gh{margin-left:auto;font-size:13px;gap:6px}.gh svg{height:17px;width:17px}.gh svg:last-child{display:none}nav{display:none;position:absolute;left:0;right:0;top:100%;height:auto;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 10px 10px #2221;padding:16px 5vw}nav.open{display:grid;gap:0}nav a{padding:12px 0}nav a.on{color:var(--orange)}nav a.on:after{display:none}.reel{gap:10px}.reel button{font-size:12px}.reel img{border-radius:6px}.corner{inset:16px 16px auto}.controls{inset:auto 14px 10px;gap:10px}.disc{width:55px;height:55px}.disc svg{width:25px}.demo-note{font-size:13px}.scene{font-size:16px}.player{aspect-ratio:2}.intro{padding:35px 14px 27px}.intro p{max-width:72vw}.kicker{font-size:11px}}
-@media(max-width:625px){:root{--page:92vw}.intro p{max-width:350px;font-size:15px}.intro{padding:32px 2vw 23px}h1{font-size:9.2vw;margin:13px 0 10px}.kicker{font-size:10px;gap:8px}.signal{top:44%;height:45%}.nav-wrap{gap:8px;width:92vw}.brand svg{width:27px}.brand{font-size:15px}.gh{font-size:12px;padding:5px 9px}.player{aspect-ratio:1.6;border-radius:12px}.corner{inset:10px 10px auto 13px}.scene{font-size:14px;gap:6px}.scene b,.scene .number{display:none}.switch button{font-size:11px;gap:4px;padding:4px 8px}.switch{padding:2px}.switch svg{width:13px;height:13px}.controls{inset:auto 10px 3px;gap:7px}.ctl{width:25px}.ctl svg{width:19px}.disc{width:46px;height:46px}.disc svg{width:22px}.stamp{font-size:10px}.stamp span{display:none}.progress{height:32px}.reel{grid-template-columns:repeat(4,1fr);gap:11px;margin:17px 3px 0}.reel button{font-size:12px}.reel img{margin-bottom:5px}.demo-note{margin-top:17px;gap:8px;padding:15px 0 24px;display:grid;grid-template-columns:18px 1fr}.demo-note svg{width:17px}.demo-note .text-link{grid-column:2;margin:0;justify-self:start}.demo-note p{line-height:1.6}}
+@media(max-width:625px){:root{--page:92vw}.intro p{max-width:350px;font-size:15px}.intro{padding:32px 2vw 23px}h1{font-size:9.2vw;margin:13px 0 10px}.kicker{font-size:10px;gap:8px}.signal{top:44%;height:45%}.nav-wrap{gap:8px;width:92vw}.brand svg{width:27px}.brand{font-size:15px}.gh{font-size:12px;padding:5px 9px}.player{aspect-ratio:1.6;border-radius:12px}.corner{inset:10px 10px auto 13px}.scene{font-size:14px;gap:6px}.scene b,.scene .number{display:none}.switch button{font-size:11px;gap:4px;padding:4px 8px}.switch{padding:2px}.switch svg{width:13px;height:13px}.controls{inset:auto 10px 3px;gap:7px}.ctl{width:25px}.ctl svg{width:19px}.disc{width:46px;height:46px}.disc svg{width:22px}.stamp{font-size:10px}.stamp span{display:none}.progress{height:32px}.reel{grid-template-columns:repeat(4,1fr);gap:11px;margin:17px 3px 0}.reel button{font-size:12px}.reel img{margin-bottom:5px}.demo-note{margin-top:17px;gap:8px;padding:15px 0;display:grid;grid-template-columns:18px 1fr}.demo-note svg{width:17px}.demo-note .text-link{grid-column:2;margin:0;justify-self:start}.demo-note p{line-height:1.6}}
 h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid var(--rule);padding:70px 0 76px}.eyebrow{color:var(--orange);margin-bottom:24px;font-weight:600}.split{display:grid;grid-template-columns:31% 1fr;gap:7%}.split h2{font-size:clamp(32px,3vw,41px)}.bodycopy{min-width:0}.bodycopy p+p,.bodycopy details,.bodycopy ol{margin-top:18px}.lead{font-size:clamp(18px,1.55vw,21px);letter-spacing:-.026em;line-height:1.55;color:#373633}.summary{max-width:810px;margin:18px 0 33px;font-size:18px}.technical{margin-top:48px}.technical+.technical{border-top:1px solid var(--rule);padding-top:40px}.technical h3{font-size:25px}.math{font:26px/1.5 Georgia,serif;background:#efeee8;padding:18px;margin:22px 0;border-radius:10px;text-align:center}.math.small{font-size:21px}.math-list{list-style:decimal-leading-zero;padding-left:30px;margin-bottom:0}.math-list li{color:#504f4b;padding-left:7px;margin-top:13px;letter-spacing:-.012em}.math-list li::marker{font:13px var(--mono);color:var(--orange)}details{border-block:1px solid var(--rule);font-size:15px}details[open]{padding-bottom:22px}summary{font-weight:580;cursor:pointer;list-style:none;display:flex;gap:20px;align-items:center;justify-content:space-between;padding:15px 0}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:21px;font-weight:400;color:var(--orange)}details[open] summary:after{content:'−'}summary:hover{color:var(--orange)}
-#walk{background:#191a19;color:white;overflow:hidden;border-radius:18px;padding:24px 30px 20px}.row{gap:11px}.walk-head,.walk-controls,footer{justify-content:space-between}.walk-head{font-size:18px;font-weight:590;letter-spacing:-.03em}.walk-head svg{color:#ff6736;width:25px;height:25px}.walk-head .tiny,#stepStat{color:#c7c7bd;font-size:11px}.stages{display:grid;grid-template-columns:repeat(5,1fr);margin:21px 0 13px}.stages button{color:#bcbbb5;font-size:14px;font-weight:545;text-align:left;padding:12px 5px;border-bottom:2px solid #40413f}.stages span{font:12px var(--mono);color:#999991;margin-right:6px}.stages [aria-pressed=true],.stages button:hover{color:#fff;border-color:#ff6632}.stages [aria-pressed=true] span{color:#ff7647}
+#walk{background:#191a19;color:white;overflow:hidden;border-radius:18px;padding:24px 30px 20px}.row{gap:11px}.walk-head,.walk-controls,footer{justify-content:space-between}.walk-head{font-size:18px;font-weight:590;letter-spacing:-.03em}.walk-head svg{color:#ff6736;width:25px;height:25px}.walk-head .tiny,#stepStat{color:#c7c7bd;font-size:11px}.stages{display:grid;grid-template-columns:repeat(4,1fr);margin:21px 0 13px}.stages button{color:#bcbbb5;font-size:14px;font-weight:545;text-align:left;padding:12px 5px;border-bottom:2px solid #40413f}.stages span{font:12px var(--mono);color:#999991;margin-right:6px}.stages [aria-pressed=true],.stages button:hover{color:#fff;border-color:#ff6632}.stages [aria-pressed=true] span{color:#ff7647}
 .walk-content{display:grid;grid-template-columns:61% 1fr;gap:4%;align-items:center}.illustration{position:relative;min-width:0}#diagram{width:100%;height:auto}.explain{padding-right:12px}.explain h3{font-size:clamp(22px,2.1vw,29px);margin-bottom:15px;letter-spacing:-.04em}.explain p{color:#d6d5d1;font-size:15px;line-height:1.62}#stepStat{margin-top:23px;line-height:1.8;letter-spacing:.04em;white-space:pre-line}#listen{background:white;color:var(--ink);padding:8px 15px;font-size:14px;font-weight:580;border-radius:22px;margin-top:13px;gap:6px}
 .walk-controls{padding-top:16px;border-top:1px solid #3a3b39;gap:10px}.step-btn{justify-content:center;flex:none;width:34px;height:34px;border-radius:50%}.step-btn:hover{background:#383a37}.step-btn:disabled{opacity:.32;cursor:default}.step-btn svg{width:17px;height:17px}#run{background:#ff6333;color:white;width:40px;height:40px}#run:hover{background:#dd481c}#run svg{height:22px;width:22px}#position{flex:1;cursor:pointer;accent-color:#ff6737;margin:0 12px;min-width:0;height:22px}#elapsed{font:12px var(--mono);white-space:nowrap}figcaption{font-size:13px;color:var(--muted);line-height:1.65;margin-top:17px}.walk-note{max-width:880px}
 .iterations{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:39px;margin-top:34px}.iterations article img,.compare img{width:100%;object-fit:cover;border-radius:11px}.iterations article img{aspect-ratio:2.75;margin-bottom:19px}.iterations article:first-child img{aspect-ratio:2.75;object-fit:contain;background:#181818}.iterations h3{margin-bottom:10px}.iterations p{font-size:15px}.compare-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:19px}.compare-grid h3{font-size:17px;margin:15px 0 4px}.compare-grid strong{font-weight:580;letter-spacing:-.05em;font-size:32px}.compare-grid small,.compare-grid span{font:12px var(--mono);color:var(--muted)}.compare-grid small{margin-left:9px}.bar{background:#e7e5de;height:6px;overflow:hidden;border-radius:5px;margin:4px 0 7px}.bar i{display:block;height:100%;background:#82827b;border-radius:inherit}.compare-grid article:last-child .bar i{background:var(--accent)}.compare-grid article:last-child strong{color:var(--orange)}.compare figcaption{border-bottom:1px solid var(--rule);padding-bottom:29px}.numbered{counter-reset:idea}.numbered p{position:relative;padding-left:42px}.numbered p:before{counter-increment:idea;content:"0"counter(idea);color:var(--orange);position:absolute;top:4px;left:0;font:14px var(--mono)}.refs a{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:15px;font-weight:580}.refs span{margin-left:auto;font-size:13px;color:var(--muted);font-weight:400;text-align:right}.refs a:after{content:'↗';font-size:16px}.refs a:hover,.refs a:hover span{color:var(--orange)}footer{border-top:1px solid var(--rule);padding:28px 0 50px;font-size:14px;font-weight:570}
@@ -36,7 +36,7 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 @media(max-width:480px){.explain{min-height:199px}.walk-head .tiny{font-size:9px}.walk-head{font-size:15px}.walk-head svg{width:20px}.walk-head .row{gap:5px}.stages button{font-size:11px}.compare-grid h3{font-size:14px}.math{font-size:22px}.chapter{padding:38px 0}.walk-controls{padding-top:10px}#walk{padding:14px 12px 11px}.technical h3{font-size:22px}.bodycopy p+p{margin-top:15px}.explain p{font-size:13.5px}#stepStat{font-size:10px}.numbered p{padding-left:33px}.intro p{max-width:320px}}
 @media print{.header,.walk-controls,.menu,.controls,.screen-btn,.switch,.signal,footer{display:none}.chapter{padding:24px 0;break-inside:auto}figure,article,.technical{break-inside:avoid}details>*,details:not([open])>*{display:block!important}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#walk{break-inside:avoid}.intro{padding:15px 0}.reel{grid-template-columns:repeat(7,1fr)}}
 .prior{margin-top:46px}.prior>.row{justify-content:space-between}.prior .text-link{font-size:14px}.prior p{max-width:790px;margin-top:13px;font-size:15px}.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}.samples button{display:block;text-align:left}.scan{display:block;position:relative;overflow:hidden;border-radius:9px}.scan img{width:100%}.scan i{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);display:none}.samples [aria-pressed=true] i{display:block}.samples [aria-pressed=true],.samples button:hover{color:var(--orange)}.samples .row{font-size:15px;font-weight:570;margin:11px 0 0;gap:9px}.samples svg{color:white;background:var(--accent);width:28px;height:28px;padding:6px;border-radius:50%}.samples small{margin-left:auto;font:12px var(--mono);color:var(--muted)}
-.trial{display:grid;grid-template-columns:46% 46%;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding:43px 0}.trial:last-child{padding-bottom:0}.trial h3{font-size:25px;margin:10px 0 17px}.trial .tiny{color:var(--orange)}.trial p{font-size:15px}.trial .bodycopy p+p{margin-top:12px}.direction strong{font-size:14px;color:var(--orange);margin-right:5px}.archive{border-radius:11px;aspect-ratio:1.75;width:100%;background:#151515;object-fit:contain}#car{aspect-ratio:1.875}.variant{display:grid;grid-template-columns:repeat(4,1fr);padding:4px;background:#eceae4;border-radius:10px;margin-bottom:13px;gap:3px}.variant button{font-weight:570;font-size:14px;padding:6px;border-radius:7px;color:var(--muted)}.variant button:hover{background:#ffffff91}.variant [aria-pressed=true]{background:#fff;color:var(--orange);box-shadow:0 1px 3px #221b161c}.pan-box{position:relative;background:#151515;overflow:hidden;border-radius:9px}.pan-box img{width:100%}#window{height:100%;top:0;width:44%;position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 500px #0006}.pan-crops{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}.pan-crops div{background-size:cover;aspect-ratio:1.705;border-radius:6px}.pan-range{font:12px var(--mono);color:var(--muted);margin-top:12px}.pan-range input{flex:1;accent-color:var(--accent);cursor:ew-resize}.timing{border-radius:12px;background:#efeee8;padding:25px}.timing h4,.axis{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:15px;font-weight:600}.timing h4 span,.axis{font:12px var(--mono);color:var(--muted)}.windows i,.joined i{display:block;border-radius:4px;color:white;font:12px var(--mono);background:#55544e;padding:4px 8px;width:93.75%}.windows i+i{margin-top:4px;margin-left:3.125%}.windows i:last-child{margin-left:6.25%}.axis{border-top:1px solid #c6c5bf;padding-top:5px;margin-top:8px;margin-bottom:23px}.timing .axis:last-child{margin-bottom:0}.joined{display:flex;gap:3px}.joined i{text-align:center;background:#b83c14;width:auto;flex:1;padding:9px}.timing h4 span{text-align:right}
+.trial{display:grid;grid-template-columns:46% 46%;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding:43px 0}.trial:last-child{padding-bottom:0}.trial h3{font-size:25px;margin:10px 0 17px}.trial .tiny{color:var(--orange)}.trial p{font-size:15px}.trial .bodycopy p+p{margin-top:12px}.direction strong{font-size:14px;color:var(--orange);margin-right:5px}.archive{border-radius:11px;aspect-ratio:1.75;width:100%;background:#151515;object-fit:contain}#car{aspect-ratio:1.875}#wide{aspect-ratio:4}#wideCanvas .variant{grid-template-columns:repeat(2,1fr)}.variant{display:grid;grid-template-columns:repeat(4,1fr);padding:4px;background:#eceae4;border-radius:10px;margin-bottom:13px;gap:3px}.variant button{font-weight:570;font-size:14px;padding:6px;border-radius:7px;color:var(--muted)}.variant button:hover{background:#ffffff91}.variant [aria-pressed=true]{background:#fff;color:var(--orange);box-shadow:0 1px 3px #221b161c}.timing{border-radius:12px;background:#efeee8;padding:25px}.timing h4,.axis{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:15px;font-weight:600}.timing h4 span,.axis{font:12px var(--mono);color:var(--muted)}.windows i,.joined i{display:block;border-radius:4px;color:white;font:12px var(--mono);background:#55544e;padding:4px 8px;width:93.75%}.windows i+i{margin-top:4px;margin-left:3.125%}.windows i:last-child{margin-left:6.25%}.axis{border-top:1px solid #c6c5bf;padding-top:5px;margin-top:8px;margin-bottom:23px}.timing .axis:last-child{margin-bottom:0}.joined{display:flex;gap:3px}.joined i{text-align:center;background:#b83c14;width:auto;flex:1;padding:9px}.timing h4 span{text-align:right}
 @media(max-width:800px){.trial{grid-template-columns:48% 47%}.samples{gap:12px}.samples .row{font-size:13px}.timing{padding:12px}.timing h4 span{font-size:10px}}
 @media(max-width:700px){.trial{display:flex;flex-direction:column;gap:20px;padding:30px 0}.trial figure{width:100%}.samples{grid-template-columns:1fr;gap:20px}.samples .row{font-size:14px;margin-top:7px}.prior{margin-top:32px}.prior h3{font-size:18px}.prior .text-link{font-size:12px}.trial h3{font-size:22px}.timing{padding:16px}.timing h4 span{font-size:11px}}
 #walk{padding:19px 24px;background:#1b1d1b}.stages{margin:10px 0 0}.walk-content{display:block;min-height:0}.illustration{max-width:none;margin:0 -24px;position:relative;overflow:hidden}#diagram{cursor:grab;touch-action:none;aspect-ratio:2/1}#diagram:active{cursor:grabbing}.view-row{display:flex;align-items:center;gap:7px;padding:9px 0;font-size:12px;color:#c5c6c3}.view-row>span{margin-right:auto}.view-row button{padding:4px 9px;color:#efefeb;background:#303330;border-radius:6px;font-size:13px;line-height:20px}.view-row button:hover{background:#494c48}.walk-content .explain{display:grid;grid-template-columns:1fr 213px;gap:18px;padding:14px 0;align-items:center;min-height:137px}.explain h3{font-size:22px;margin:0 0 8px}.explain p{line-height:1.55;font-size:14px}.walk-controls{padding-top:13px}.explain #stepStat{margin:0;line-height:1.75;letter-spacing:0}.explain #listen{margin-top:8px}.step-line{display:flex;gap:3px;margin-top:9px}.step-line i{height:7px;flex:1;border-radius:1px;background:#51564e}.step-line .coupled{background:#ff835e}.step-line .current{background:#fff;outline:1px solid white;outline-offset:2px}.step-line .done:not(.coupled){background:#a7aa9e}.walk-head .tiny{letter-spacing:.05em}.walk-controls{position:relative}#position{height:26px}
@@ -113,30 +113,29 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <section class="chapter" id="background">
 <div class="eyebrow">01 &nbsp; Overview &amp; related work</div>
 <div class="split"><h2>Can the same pixels carry motion and sound?</h2>
-<div class="bodycopy"><p class="lead"><em>Images That Sound</em> showed that one generated picture can also be a spectrogram: look at it and you see a castle, play it and you hear bells. We wanted to know whether the trick survives motion.</p>
-<p>Every clip above was made that way. When the tiger opens its jaws, the growl you hear was read straight out of the brightness of the frames you are watching, and nothing from the audio model was attached afterwards.</p>
-<p>A spectrogram shows sound as an image, with time running left to right, frequency running bottom to top and brightness giving loudness. Spectrograms of natural sounds don’t look like photographs, and a photograph played as a spectrogram sounds like noise. <a href="https://ificl.github.io/images-that-sound/">Images That Sound</a> (Chen, Geng &amp; Owens, 2024) closes that gap with diffusion. If you did the visual anagrams project in this class, the trick will feel familiar. Instead of combining two views of one image, an image model and an audio model denoise the same latent, so the result has to satisfy both prompts.</p>
-<p>Video makes the question harder and more interesting. Models that add sound to a video, or generate the two together like MM-Diffusion, produce two separate outputs, and nothing asks the pixels themselves to mean anything audible. We wanted the opposite constraint: the frames <em>are</em> the soundtrack. Throw away the audio track and you can rebuild it from the picture.</p>
-<p>The hard part turned out to be time. A spectrogram image naturally spans several seconds of sound, but at 25 frames per second a video frame is on screen for only 40 ms. Our answer is to give each frame a short slice of one long spectrogram that runs through the whole clip. Because the readout low-pass filters across frames, fine horizontal detail barely reaches the sound, which leaves the picture free to keep things like stripes, whiskers and spinning wheels.</p>
+<div class="bodycopy"><p class="lead"><em>Images That Sound</em> showed that one generated picture can also encode audio: look at it and you see a castle, decode it as a spectrogram and you hear bells. We wanted to do the same trick with videos.</p>
+<p>A spectrogram shows sound as an image, with time running left to right, frequency running bottom to top and brightness giving loudness. Spectrograms of natural sounds don’t look like photographs, and a photograph played as a spectrogram sounds like noise. <a href="https://ificl.github.io/images-that-sound/">Images That Sound</a> (Chen, Geng &amp; Owens, 2024) closes that gap with diffusion. Similar to <a href="https://dangeng.github.io/visual_anagrams/">Visual Anagrams</a> (Geng, Park &amp; Owens, 2024), they jointly denoise toward a target that is both a spectrogram and an image. There, the image model and the audio model denoise in the same latent, so averaging their noise predictions encourages the result to satisfy both prompts.</p>
+<p>Video makes the question harder and more interesting. Models that add sound to a video, or generate the two together like MM-Diffusion, produce two separate outputs. We wanted to encode audio <em>in the pixels</em>. Video adds a third dimension, time, so we had to work out how to fit far more picture into the same amount of audio.</p>
+<p>A spectrogram image naturally spans several seconds, but at 25 frames per second a video frame is on screen for a mere 40 ms. Our answer is to concatenate the frames, forming one long spectrogram that runs through the whole clip. This affords much higher time resolution (left to right), so we can low-pass filter across frames. Hence fine horizontal detail barely affects the sound, which leaves the picture more freedom to draw detailed objects!</p>
 </div></div>
 <div class="prior">
 <div class="row"><h3>Images That Sound</h3><a class="text-link" href="https://ificl.github.io/images-that-sound/">Authors’ gallery ↗</a></div>
-<p>We started by reproducing the paper. Stable Diffusion 1.5 and Auffusion happen to share a VAE and a noise schedule, so both denoisers can work on literally the same latent. As in the paper, we let the audio model run alone for the first 10 of 100 steps and then averaged the two noise predictions at every step after that. Here are three of our results. Press play to hear each image read from left to right, 10 ms per column.</p>
+<p>We started by reproducing the paper. Stable Diffusion 1.5 and Auffusion happen to share a VAE and a noise schedule, so both denoisers can work on literally the same latent. As in the paper, we let the audio model run alone for the first 10 of 100 steps and then averaged the two noise predictions at every step after that. Here are three of our results. Press play to hear each image read from left to right as a spectrogram.</p>
 <div class="samples">
 <button data-sample="bells" aria-pressed="false"><span class="scan"><img src="archive/images-that-sound-stage1/results/bells/image.png" alt="Castle towers crossed by horizontal stripes"><i></i></span><span class="row"><svg><use href="#play"/></svg>Castle bells <small>9.92 s</small></span></button>
-<button data-sample="garden" aria-pressed="false"><span class="scan"><img src="archive/images-that-sound-stage1/results/garden/image.png" alt="Garden path and bench"><i></i></span><span class="row"><svg><use href="#play"/></svg>Garden birds <small>9.92 s</small></span></button>
+<button data-sample="garden" aria-pressed="false"><span class="scan"><img src="assets/prior/garden-birds.png" alt="Birds flying over a flowering garden"><i></i></span><span class="row"><svg><use href="#play"/></svg>Garden birds <small>9.92 s</small></span></button>
 <button data-sample="still" aria-pressed="false"><span class="scan"><img src="archive/images-that-sound-stage1/results/train/image.png" alt="Railway car in a landscape"><i></i></span><span class="row"><svg><use href="#play"/></svg>Train <small>9.92 s</small></span></button>
 </div>
 </div>
 </section>
 <section class="chapter" id="method">
 <div class="eyebrow">02 &nbsp; Method</div>
-<h2>Two models, one spectrogram target</h2>
+<h2>Creating a shared spectrogram target</h2>
 <p class="lead summary">Wan2.2 generates the video and Auffusion generates the sound, each from its own prompt. Every few denoising steps we ask what the video would sound like if we decoded it right now, compare that with what the audio model is predicting, and nudge both models toward agreement.</p>
 <figure id="walk">
 <div class="walk-head row"><div class="row"><svg><use href="#logo"/></svg>3D walkthrough</div><span class="tiny">Tiger &nbsp; / &nbsp; 50 steps</span></div>
 <div class="stages" role="group" aria-label="Walkthrough stages">
-<button aria-pressed="true"><span>01</span> Inputs</button><button aria-pressed="false"><span>02</span> Denoise</button><button aria-pressed="false"><span>03</span> Feedback</button><button aria-pressed="false"><span>04</span> Readout</button><button aria-pressed="false"><span>05</span> Result</button>
+<button aria-pressed="true"><span>01</span> Inputs</button><button aria-pressed="false"><span>02</span> Denoise</button><button aria-pressed="false"><span>03</span> Feedback</button><button aria-pressed="false"><span>04</span> Readout</button>
 </div>
 <div class="view-row"><span>Drag to rotate · Zoom in to pan</span><button id="showPrompts" aria-haspopup="dialog">Full prompts</button><button id="fitView">Fit all</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="resetView">Reset view</button></div>
 <dialog id="promptModal" aria-labelledby="promptTitle">
@@ -147,14 +146,9 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <h4>Run settings</h4><p>125 frames at 896 × 512 and 25 fps, 50 sampling steps. Video seed 42, audio seed 8202. Classifier-free guidance 5 for Wan and 10 for Auffusion. Feedback every third step from the halfway point, with a 98% audio / 2% video target.</p></dialog>
 <div class="walk-content">
 <div class="illustration"><canvas tabindex="0" width="1120" height="560" id="diagram" role="img" aria-label="Two noisy states, video and audio"></canvas></div>
-<div id="finalScene" hidden>
-<div class="finalMedia"><video id="tigerResult" controls playsinline preload="metadata" aria-label="Final tiger video with the growl reconstructed from its frames"></video></div>
-<div class="finalReadout"><div class="tiny">Frame-derived spectrum</div><div class="sweep"><img id="resultSpectrum" alt="The tiger’s log-mel spectrogram"><b></b></div><div class="row"><span>0 s</span><span>4.96 s</span></div></div>
-</div>
 <div class="explain">
 <div id="stageText" aria-live="polite"><h3></h3><p></p></div>
-<div class="stage-details"><div id="stepStat" class="tiny"></div>
-<button id="listen" class="row" hidden><svg><use href="#play"/></svg><span>Play tiger video</span></button></div>
+<div class="stage-details"><div id="stepStat" class="tiny"></div></div>
 </div></div>
 <div class="step-line" aria-hidden="true"></div>
 <div class="walk-controls row">
@@ -162,16 +156,15 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <button id="back" class="step-btn" aria-label="Previous stage"><svg><use href="#prev"/></svg></button>
 <button id="forward" class="step-btn" aria-label="Next stage"><svg><use href="#next"/></svg></button>
 <input type="range" id="position" min="0" max="1000" step="1" value="0" aria-label="Walkthrough timeline">
-<output for="position" id="elapsed">0:00 / 0:32</output>
+<output for="position" id="elapsed">0:00 / 0:27</output>
 </div>
 </figure>
-<figcaption class="walk-note">This walkthrough replays our actual tiger run. Orange ticks mark the nine steps where feedback was applied, and the bottom row is the decoding that happens after denoising finishes. The video previews interpolate between six saved predictions, the feedback spectra come from steps 31 and 50, and the noise and transitions are drawn for illustration.</figcaption>
 <div class="split technical"><h3>Updating the two latents</h3>
 <div class="bodycopy">
 <p>This is where we had to leave the original method behind. Wan2.2-TI2V-5B represents video with a 48-channel latent and samples with flow matching, while Auffusion uses a 4-channel latent and ordinary diffusion. There is no shared latent to average. Instead, we line up the two noise schedules and have each model decode its current clean prediction through its own VAE, so the two can be compared as images.</p>
-<p>On a feedback step, we read a spectrogram <i>S<sub>v</sub></i> out of the predicted video and take the matching stretch <i>S<sub>a</sub></i> of the predicted audio. Their weighted average becomes the target for that step:</p>
+<p>We instead use nine feedback steps. In each step, we read a spectrogram <i>S<sub>v</sub></i> out of the predicted video and take the matching stretch <i>S<sub>a</sub></i> of the predicted audio. Their weighted average becomes the target for that step:</p>
 <div class="math"><i>S</i>* = 0.98&thinsp;<i>S<sub>a</sub></i> + 0.02&thinsp;<i>S<sub>v</sub></i></div>
-<p>We pull each prediction toward that target, re-encode it with its own VAE, and add the change in latent, scaled and capped, back into that model’s clean estimate before it takes its next step. Because the target is rebuilt from both predictions every time, neither the picture nor the sound is fixed in advance. They converge on something both models can live with.</p>
+<p>We pull each prediction toward that target, re-encode it with its respective VAE, and add the change (scaled and capped) back into each model’s clean estimate before it takes its next step. Because the target is rebuilt from both predictions every time, neither the picture nor the sound is fixed in advance. They converge on a compromise between the two models.</p>
 <details><summary>Correction rule and sampling schedule</summary>
 <p>For each branch <i>x</i>, let <i>E</i> be its encoder, <i>u</i> its decoded prediction and <i>u′</i> the corrected version. The change to the predicted clean latent is scaled by a gain <i>g</i> and capped at an RMS of ρ:</p>
 <div class="math small">d = g [E(u′) − E(u)]<br>Δz = d ρ / max(ρ, RMS(d))<br>ẑ′ = ẑ + Δz</div>
@@ -198,16 +191,14 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <p class="lead summary">Our first instinct was to make a picture move. It took a few failures to see that the real question was how much sound a single frame should carry.</p>
 <article class="trial">
 <div class="bodycopy">
-<div class="tiny">Attempt 01</div><h3>Shifting a still image</h3>
-<p>Generating every frame independently with the Images That Sound recipe gave us flickering pictures and even worse sound, so our first fix was to make each frame a small step from the last. We shifted the previous frame’s latent, added some noise and denoised again, with a penalty that kept the overlapping region close to the previous frame. One variant also anchored everything to the very first frame.</p>
-<p>That kept details consistent, but the subject and the background slid along together. The constraint rewarded copying the scene, so we got a camera pan when we wanted wheels turning and jaws opening.</p>
+<div class="tiny">Attempt 01</div><h3>Scrolling a wide canvas</h3>
+<p>Images That Sound fits 10.24 seconds of sound into one picture. To make something longer, we kept its recipe and widened the canvas to 60 seconds, 6,000 columns of spectrogram. At every step, Stable Diffusion and Auffusion each denoised overlapping 10.24-second windows half a window apart, and we averaged their predictions where the windows overlapped, the panorama trick from MultiDiffusion. Then we mixed the two models, 75% image and 25% audio, and took one step on the whole canvas.</p>
+<p>To make a video, we slid a 10.24-second view along the canvas at the speed the sound plays, keeping the current moment in the middle. Picture and sound always agree, but every frame is a crop of the same still image. Nothing in the scene moves, and the camera only pans. Each window also saw just ten seconds of canvas, so it tended to paint its own complete scene. Our train canvas reads as a procession of different trains, and the race canvas as a crowd of unrelated cars at different scales.</p>
 <p class="direction"><strong>Next</strong> Give the model a real sense of motion and an explicit path through the scene.</p>
 </div>
-<figure>
-<div class="pan-box"><img src="archive/images-that-sound-stage1/results/train/image.png" alt="Original train spectrogram"><div id="window"></div></div>
-<div class="pan-crops" aria-hidden="true"><div></div><div></div><div></div></div>
-<div class="row pan-range"><span>Start</span><input id="pan" type="range" aria-label="Move the crop through the still train" min="0" max="100" value="45"><span>End</span></div>
-<figcaption>An illustration using our still train: drag the slider to compare three neighboring crops. We didn’t keep the original pan outputs.</figcaption>
+<figure id="wideCanvas"><div class="variant" role="group" aria-label="Wide canvas example"><button aria-pressed="true">Train</button><button aria-pressed="false">Race car</button></div>
+<video class="archive" id="wide" controls preload="metadata" playsinline src="assets/iterations/wide-canvas-train.mp4" poster="assets/iterations/wide-canvas-train-poster.jpg" aria-label="Scrolling 60-second train canvas with its sound"></video>
+<figcaption id="wideNote" aria-live="polite"></figcaption>
 </figure></article>
 <article class="trial">
 <div class="bodycopy">
@@ -301,6 +292,7 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <div class="refs">
 <a href="https://ificl.github.io/images-that-sound/">Images That Sound <span>Chen, Geng &amp; Owens · NeurIPS 2024</span></a>
 <a href="https://dangeng.github.io/visual_anagrams/">Visual Anagrams <span>Geng et al. · CVPR 2024</span></a>
+<a href="https://multidiffusion.github.io/">MultiDiffusion <span>Bar-Tal et al. · ICML 2023</span></a>
 <a href="https://arxiv.org/abs/2112.10752">Stable Diffusion (latent diffusion) <span>Rombach et al. · CVPR 2022</span></a>
 <a href="https://github.com/Wan-Video/Wan2.2">Wan2.2-TI2V-5B <span>Wan Team, Alibaba · 2025</span></a>
 <a href="https://github.com/happylittlecat2333/Auffusion">Auffusion <span>Xue et al. · 2024</span></a>
@@ -378,7 +370,7 @@ function state(){
 }
 function mode(spectral){
  spec.hidden=!spectral;$('#specMode').setAttribute('aria-pressed',spectral);$('#videoMode').setAttribute('aria-pressed',!spectral);
- $('#note').textContent=spectral?'Time runs left to right. Bright areas indicate stronger energy at each frequency. The cursor follows the recovered audio.':captions[selected]
+ $('#note').textContent=spectral?'Time runs left to right. Bright areas indicate stronger energy at each frequency. The cursor follows the recovered audio.':''
 }
 function showError(){ $('.error').hidden=false;$('.error').textContent='Playback failed. Open this file in a browser with H.264 and AAC support.' }
 function playMovie(){
@@ -416,7 +408,7 @@ document.fonts.ready.then(signal);addEventListener('resize',()=>{signal();drawBa
 <script>pick(0)</script>
 <script>
 const archiveMedia={
- bells:'archive/images-that-sound-stage1/results/bells/audio.wav',garden:'archive/images-that-sound-stage1/results/garden/audio.wav',still:'archive/images-that-sound-stage1/results/train/audio.wav',
+ bells:'archive/images-that-sound-stage1/results/bells/audio.wav',garden:'assets/prior/garden-birds.wav',still:'archive/images-that-sound-stage1/results/train/audio.wav',
  old:'archive/unsuccessful-image-diffusion-car/demo/car.mp4',joint:'demos/train.mp4',
  'train-overlay-025':'demos/baselines/train-overlay-025.mp4','train-overlay-050':'demos/baselines/train-overlay-050.mp4','train-overlay-075':'demos/baselines/train-overlay-075.mp4'};
 function archiveURL(key){return archiveMedia[key]}
@@ -427,40 +419,46 @@ const samples=all('.samples button').map(btn=>{
  snd.onplay=()=>{btn.setAttribute('aria-pressed',true);btn.querySelector('use').setAttribute('href','#pause');update()};
  snd.onpause=()=>{btn.setAttribute('aria-pressed',false);btn.querySelector('use').setAttribute('href','#play')};return snd
 });
-const pan=$('#pan');all('.pan-crops div').forEach(el=>el.style.backgroundImage='url('+$('.pan-box img').src+')');
-pan.oninput=()=>{const x=pan.value*.73;$('#window').style.left=(x+13.5)*.56+'%';all('.pan-crops div').forEach((el,i)=>el.style.backgroundPosition=(x+i*13.5)+'% center')};pan.oninput();
+
 const comparison=$('#blend'),variants=['train-overlay-025','train-overlay-050','train-overlay-075','joint'];
 const notes=['25% spectrogram. The train is still clear, but the rails and trees bleed into the sound.','50% spectrogram. Watch the contrast drain from the front of the engine.','75% spectrogram. Horizontal lines take over the scene, but the train rhythm is clearer.','Joint generation. The train is easier to see than in the 75% blend, though bright bands remain.'];
 function showVariant(i,initial=false){
  const play=!comparison.paused,t=comparison.ended?0:comparison.currentTime;
  comparison.pause();comparison.poster=all('.compare-grid img')[i].src;
  comparison.src=archiveURL(variants[i]);comparison.setAttribute('aria-label',notes[i]);
- $('#blendNote').textContent=notes[i];all('.variant button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('#blendNote').textContent=notes[i];all('#comparePlayer .variant button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  if(t>0)comparison.currentTime=t;
  if(play)comparison.play().catch(e=>{if(e.name!=='AbortError')throw e})
 }
-all('.variant button').forEach((btn,i)=>btn.onclick=()=>showVariant(i));
+all('#comparePlayer .variant button').forEach((btn,i)=>btn.onclick=()=>showVariant(i));
+const wide=$('#wide'),wideClips=[['wide-canvas-train','20 seconds from the middle of the train canvas. Image prompt “a painting of trains, grayscale”, audio prompt “train whistling”.'],['wide-canvas-race','The first 20 seconds of the race canvas. Image prompt “a painting of auto racing game, grayscale”, audio prompt “a race car passing by and disappearing”.']];
+function showWide(i){
+ const [clip,note]=wideClips[i],play=!wide.paused;
+ wide.pause();wide.src='assets/iterations/'+clip+'.mp4';wide.poster='assets/iterations/'+clip+'-poster.jpg';wide.setAttribute('aria-label','Scrolling 60-second '+(i?'race car':'train')+' canvas with its sound');
+ $('#wideNote').textContent=note+' The view shows 10.24 s of canvas at a time and scrolls at the speed the sound plays.';
+ all('#wideCanvas .variant button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ if(play)wide.play().catch(e=>{if(e.name!=='AbortError')throw e})
+}
+all('#wideCanvas .variant button').forEach((btn,i)=>btn.onclick=()=>showWide(i));showWide(0);
 $('#car').src=archiveURL('old');showVariant(0);
-const players=[movie,$('#car'),comparison,...samples,$('#fixed')];
+const players=[movie,wide,$('#car'),comparison,...samples,$('#fixed')];
 function solo(v){for(const a of [...players,walkAudio])if(a&&v!==a&&!a.paused)a.pause()}
 players.forEach(a=>a.addEventListener('play',()=>solo(a)));
 </script>
 <script>
 (()=>{
 const record={"shots":{"1":"assets/walkthrough/shot-01.jpg","10":"assets/walkthrough/shot-10.jpg","20":"assets/walkthrough/shot-20.jpg","30":"assets/walkthrough/shot-30.jpg","40":"assets/walkthrough/shot-40.jpg","50":"assets/walkthrough/shot-50.jpg"},"mix":{"31":{"current_video":"assets/walkthrough/mix-31-current-video.jpg","current_audio":"assets/walkthrough/mix-31-current-audio.jpg","target":"assets/walkthrough/mix-31-target.jpg","realized_video":"assets/walkthrough/mix-31-realized-video.jpg"},"50":{"current_video":"assets/walkthrough/mix-50-current-video.jpg","current_audio":"assets/walkthrough/mix-50-current-audio.jpg","target":"assets/walkthrough/mix-50-target.jpg","realized_video":"assets/walkthrough/mix-50-realized-video.jpg"}},"steps":[[1.0,null],[0.9959,null],[0.9917,null],[0.9874,null],[0.9829,null],[0.9783,null],[0.9735,null],[0.9685,null],[0.9633,null],[0.9579,null],[0.9524,null],[0.9466,null],[0.9406,null],[0.9343,995],[0.9278,978],[0.9211,961],[0.914,944],[0.9066,928],[0.8989,912],[0.8908,896],[0.8824,879],[0.8735,863],[0.8642,846],[0.8544,830],[0.8442,813],[0.8333,795],[0.8219,777],[0.8099,759,0.5,0.0118],[0.7971,740],[0.7836,720],[0.7692,700,0.5,0.0099],[0.754,679],[0.7377,656],[0.7203,633,0.5,0.0103],[0.7018,608],[0.6818,582],[0.6604,554,0.5,0.0093],[0.6373,524],[0.6122,493],[0.5851,458,0.5,0.0085],[0.5556,422],[0.5233,382],[0.4878,339,0.5,0.0116],[0.4487,293],[0.4054,245],[0.3571,193,0.5,0.0094],[0.303,141],[0.2419,89],[0.1724,43,0.5,0.0064],[0.0926,11,0.5,0.0039]],"frames":["assets/walkthrough/frame-0.jpg","assets/walkthrough/frame-1.jpg","assets/walkthrough/frame-2.jpg","assets/walkthrough/frame-3.jpg","assets/walkthrough/frame-4.jpg"]};
-const diagram=$('#diagram'),ctx=diagram.getContext('2d'),slider=$('#position'),run=$('#run'),hear=$('#listen'),tabs=all('.stages button');
+const diagram=$('#diagram'),ctx=diagram.getContext('2d'),slider=$('#position'),run=$('#run'),tabs=all('.stages button');
 const W=1120,H=560,scale=1.5;diagram.width=W*scale;diagram.height=H*scale;ctx.scale(scale,scale);
-const result=$('#tigerResult'), panel=$('#finalScene'), modal=$('#promptModal');
-walkAudio=result;result.src=mediaURL(1);result.poster=demos[1].poster;$('#resultSpectrum').src=demos[1].spectrum;
-$('#showPrompts').onclick=()=>{stop();result.pause();modal.showModal()};
+const modal=$('#promptModal');
+$('#showPrompts').onclick=()=>{stop();modal.showModal()};
 modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()});
-const stops=[0,3.5,10,21,27,32],accent='#ff7648',muted='#babbb4',light='#faf9f5';
+const stops=[0,3.5,10,21,27],accent='#ff7648',muted='#babbb4',light='#faf9f5';
 const copy=[
- ['Two prompts, two kinds of noise','Wan gets a detailed description of the camera, pose and motion. Auffusion gets just two words. Each starts from its own random noise. Open Full prompts to read the exact inputs.'],
- ['Predict a clean scene','Wan refines the whole video at once. Auffusion joins when its noise level catches up with Wan’s, and for the first steps the two work independently so the tiger can take shape.'],
- ['Share a target','Read the predicted video as a spectrogram and mix 2% of it with 98% of the audio prediction. On each highlighted step, both predictions are pulled toward that target and the capped changes go back into their own latents.'],
- ['Read the final pixels','Decode the final video, drop the first frame and average 2 × 2 blocks. Join all 124 frames, filter across the joins and keep every 112th column. The audio model’s output is no longer needed.'],
- ['The final tiger video','HiFi-GAN turns all 496 log-mel columns into one waveform. The orange cursor follows the growl rebuilt from the same 124 frames you are watching.']
+ ['Two prompts, two noise samples','Wan gets a prompt describing the video and Auffusion gets a prompt describing the sound. Each starts from its own random noise.'],
+ ['Denoise in parallel','Each model removes noise from its own latent, one step at a time. Auffusion starts partway through, once its noise level matches Wan’s. This is because Wan’s schedule starts at pure noise, but Auffusion’s noisiest step still keeps some signal.'],
+ ['Pull toward a shared spectrogram','Every few steps, we read the video’s current prediction as a spectrogram and mix it with the audio model’s. Both models are nudged toward that mix so the picture and the sound agree.'],
+ ['Read sound from the frames','After denoising, the frames are joined into one long image, then filtered and downsampled into a spectrogram. The audio model’s output is discarded.']
 ];
 let t=0,running=false,raf=0,start,stage=-1,lastStep=-1;
 const loadImage=src=>{const i=new Image();i.src=src;i.onload=()=>{if(!running)draw()};return i};
@@ -660,17 +658,15 @@ function scene(s,q,n,step,active,phase){
  tag(8,'2×2 mean + join');
  stack(points[9],167,85,18,2,coral,(w,h)=>{
   img(finalSpec,w,h);
-  if(s===4||s===3){let a=(s===4?q:cap((q-.38)*2,0,1));g.fillStyle='#191b1999';g.fillRect(-w/2+w*a,-h/2,w*(1-a),h);g.fillStyle=coral;g.fillRect(-w/2+w*a,-h/2,3,h)}
+  if(s===3){let a=cap((q-.38)*2,0,1);g.fillStyle='#191b1999';g.fillRect(-w/2+w*a,-h/2,w*(1-a),h);g.fillStyle=coral;g.fillRect(-w/2+w*a,-h/2,3,h)}
  });
  tag(9,'Low-pass + ↓112');
  const wave=demos[1].levels;
  for(let i=0;i<80;i++){
   const x=i*2.3-91,a=wave[Math.floor(i*wave.length/80)]*.56;
-  const lit=s===4&&i/80<q;
-  path([loc(10,x,-a,0),loc(10,x,a,0)],lit?coral:'#ffe1d5',1.85*K)
+  path([loc(10,x,-a,0),loc(10,x,a,0)],'#ffe1d5',1.85*K)
  }
  tag(10,'HiFi-GAN · 16 kHz',coral);
- if(s===4)path([loc(10,184*q-92,-54),loc(10,184*q-92,52)],coral,2);
  for(const [txt,x,y,col] of chips){
   const size=cap(K*17,16,21);
   g.font='560 '+size+'px Inter,sans-serif';
@@ -688,17 +684,15 @@ $('#fitView').onclick=()=>{
 };
 const marks=record.steps.map(row=>{const dot=document.createElement('i');if(row.length>2)dot.classList.add('coupled');$('.step-line').appendChild(dot);return dot});
 function draw(){
- const current=stops.slice(1).findIndex(s=>t<s),s=current<0?4:current;
+ const current=stops.slice(1).findIndex(s=>t<s),s=current<0?3:current;
  const q=(t-stops[s])/(stops[s+1]-stops[s]),n=s===0?0:s===1?1+q*27:s===2?28+q*23:50;
  const step=Math.min(50,Math.floor(n)),row=record.steps[Math.max(step-1,0)],active=row.length>2,phase=n%1;
  const g=ctx,noise=noises[Math.floor(t*7)%6];
  if(stage!==s){
   stage=s;lastStep=-1;
-  $('.illustration').hidden=s===4;panel.hidden=s!==4;
-  $('.view-row').classList.toggle('result-view',s===4);$('.view-row>span').textContent=s===4?'Final video · Tiger · 25 fps':'Drag to rotate · Zoom in to pan';
   const box=$('.illustration');box.scrollLeft=(box.scrollWidth-box.clientWidth)*[0,.38,1,0,1][s];tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===stage));
-  $('#stageText h3').textContent=copy[s][0];$('#stageText p').textContent=copy[s][1];hear.hidden=s!==4;
-  $('#back').disabled=s===0;$('#forward').disabled=s===4;
+  $('#stageText h3').textContent=copy[s][0];$('#stageText p').textContent=copy[s][1];
+  $('#back').disabled=s===0;$('#forward').disabled=s===3;
   diagram.setAttribute('aria-label',copy[s].join('. '))
  }
  if(lastStep!==step){
@@ -707,64 +701,41 @@ function draw(){
   'Video seed 42  ·  Audio seed 8202',
   'Step '+step+' / 50   ·   σ '+row[0].toFixed(3)+'\nAudio '+(row[1]===null?'waiting':'timestep '+row[1]),
   'Step '+step+' / 50   ·   '+(active?'Feedback on':'Denoising')+'\n'+(active?'RMS Δv '+row[2].toFixed(3)+'  ·  Δa '+row[3].toFixed(4):'No latent correction'),
-  '55,552 columns  →  496 columns','79,360 samples   ·   4.96 s'][s]
+  '55,552 columns  →  496 columns'][s]
  }
- slider.value=Math.round(t/32*1000);slider.setAttribute('aria-valuetext',copy[s][0]+(s===1||s===2?', step '+step+' of 50':''));
- const time='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:32';if($('#elapsed').value!==time)$('#elapsed').value=time;
- if(s===4){$('.sweep b').style.left='calc('+q*100+'% - '+q*2+'px)'}
- else scene(s,q,n,step,active,phase);
+ slider.value=Math.round(t/27*1000);slider.setAttribute('aria-valuetext',copy[s][0]+(s===1||s===2?', step '+step+' of 50':''));
+ const time='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:27';if($('#elapsed').value!==time)$('#elapsed').value=time;
+ scene(s,q,n,step,active,phase);
 }
 function playingState(on){
  run.querySelector('use').setAttribute('href',on?'#pause':'#play');
- run.setAttribute('aria-label',on?'Pause walkthrough':t>=32?'Replay walkthrough':'Play walkthrough');
- hear.querySelector('use').setAttribute('href',result.paused?'#play':'#pause');
- hear.querySelector('span').textContent=result.paused?(result.ended?'Replay tiger':'Play tiger video'):'Pause video'
+ run.setAttribute('aria-label',on?'Pause walkthrough':t>=27?'Replay walkthrough':'Play walkthrough');
 }
 function stop(){
- running=false;cancelAnimationFrame(raf);result.pause();playingState(false)
-}
-function syncTiger(){
- if(stage!==4)return;
- t=27+5*cap(result.currentTime/4.96,0,1);draw()
-}
-function followTiger(){
- if(stage!==4||result.paused)return;
- syncTiger();raf=requestAnimationFrame(followTiger)
-}
-result.onplay=()=>{solo(result);cancelAnimationFrame(raf);running=false;playingState(true);followTiger()};
-result.onpause=()=>{if(stage===4&&result.paused){syncTiger();playingState(false)}};
-result.onended=()=>{if(stage===4){t=32;draw();playingState(false)}};
-result.onseeked=()=>{if(stage===4&&result.paused)syncTiger()};
-function playResult(){
- if(t>=31.999||result.ended)t=27;
- draw();result.currentTime=cap((t-27)*4.96/5,0,4.96);
- result.play().catch(()=>{playingState(false)})
+ running=false;cancelAnimationFrame(raf);playingState(false)
 }
 function animate(now){
  if(!running)return;
  t=cap((now-start)/1000,0,27);draw();
- if(t>=27){running=false;playResult();return}
+ if(t>=27){running=false;playingState(false);return}
  raf=requestAnimationFrame(animate)
 }
 function jump(value){
- stop();t=cap(value,0,32);draw();
- if(t>=27)result.currentTime=(t-27)*4.96/5;
+ stop();t=cap(value,0,27);draw();
  playingState(false)
 }
 run.onclick=()=>{
- if(running||!result.paused){stop();return}
+ if(running){stop();return}
  players.forEach(a=>a.pause());
- if(t>=31.999){t=0;draw()}
- if(t>=27){playResult();return}
+ if(t>=26.999){t=0;draw()}
  running=true;start=performance.now()-t*1000;playingState(true);
  raf=requestAnimationFrame(animate)
 };
-const focus=[0,7.7,11.69,25.25,27];
+const focus=[0,7.7,11.69,25.25];
 tabs.forEach((btn,i)=>btn.onclick=()=>jump(focus[i]));
 $('#back').onclick=()=>jump(stops[Math.max(0,stage-1)]);
-$('#forward').onclick=()=>jump(stops[Math.min(4,stage+1)]);
-slider.oninput=()=>jump(Number(slider.value)*.032);
-hear.onclick=()=>result.paused?playResult():stop();
+$('#forward').onclick=()=>jump(stops[Math.min(3,stage+1)]);
+slider.oninput=()=>jump(Number(slider.value)*.027);
 players.forEach(player=>player.addEventListener('play',()=>{if(running)stop()}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();movie.pause()}});
 draw()
