@@ -56,6 +56,20 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 .intro .team-members{margin:10px auto 0;font-size:14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  chtml: {
+    scale: 1.05
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script>
+
 </head>
 <body id="overview">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -163,11 +177,17 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <div class="bodycopy">
 <p>This is where we had to leave the original method behind. Wan2.2-TI2V-5B represents video with a 48-channel latent and samples with flow matching, while Auffusion uses a 4-channel latent and ordinary diffusion. There is no shared latent to average. Instead, we line up the two noise schedules and have each model decode its current clean prediction through its own VAE, so the two can be compared as images.</p>
 <p>We instead use nine feedback steps. In each step, we read a spectrogram <i>S<sub>v</sub></i> out of the predicted video and take the matching stretch <i>S<sub>a</sub></i> of the predicted audio. Their weighted average becomes the target for that step:</p>
-<div class="math"><i>S</i>* = 0.98&thinsp;<i>S<sub>a</sub></i> + 0.02&thinsp;<i>S<sub>v</sub></i></div>
+<div class="math">$$S^* = 0.98\,S_a + 0.02\,S_v$$</div>
 <p>We pull each prediction toward that target, re-encode it with its respective VAE, and add the change (scaled and capped) back into each model’s clean estimate before it takes its next step. Because the target is rebuilt from both predictions every time, neither the picture nor the sound is fixed in advance. They converge on a compromise between the two models.</p>
 <details><summary>Correction rule and sampling schedule</summary>
-<p>For each branch <i>x</i>, let <i>E</i> be its encoder, <i>u</i> its decoded prediction and <i>u′</i> the corrected version. The change to the predicted clean latent is scaled by a gain <i>g</i> and capped at an RMS of ρ:</p>
-<div class="math small">d = g [E(u′) − E(u)]<br>Δz = d ρ / max(ρ, RMS(d))<br>ẑ′ = ẑ + Δz</div>
+<p>For each branch $x$, let $E$ be its encoder, $u$ its decoded prediction and $u'$ the corrected version. The change to the predicted clean latent is scaled by a gain $g$ and capped at an RMS of $\rho$:</p>
+<div class="math small">
+$$\begin{aligned}
+d &= g\,[E(u') - E(u)] \\
+\Delta z &= d \cdot \frac{\rho}{\max(\rho,\, \operatorname{RMS}(d))} \\
+\hat{z}' &= \hat{z} + \Delta z
+\end{aligned}$$
+</div>
 <p>For the tiger, the video gain is 1, the audio gain is 0.25 and both caps are 0.5. The corrected video comes from up to 12 gradient steps through the readout, bounded to 0.25 RMS in pixel space. The corrected audio simply shifts each pixel’s channel mean to match the target while staying in the valid RGB range.</p>
 <p>Wan takes Euler steps and Auffusion takes DDIM steps. Auffusion joins at step 14, once its noise level matches Wan’s. From the halfway point we apply feedback every third step, plus the final step, for nine corrections in total. Some later scenes, like the pig, start feedback at 40% and allow larger video corrections.</p>
 </details>
@@ -181,10 +201,10 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <li><strong>Synthesize once.</strong> Map brightness to log-mel magnitude, flip the frequency axis into the order HiFi-GAN expects, and run the vocoder once over the full spectrogram to get 79,360 samples at 16 kHz.</li>
 </ol>
 <details><summary>Color, speech and playback files</summary>
-<p>Wan actually generates color; at first we only exported the grayscale mean. Since the decoder only ever looks at that mean, any two colors with the same mean sound identical. To the vocoder, (0.6, 0.3, 0.3) and (0.4, 0.4, 0.4) are the same pixel, so color costs nothing in audio. The only catch is rounding, so when we save 16-bit RGB we force R + G + B = 3 × gray at every pixel. Brightness <i>b</i> in [0, 1] maps to the log-mel value ln(10<sup>−5</sup>) + <i>b</i> [ln(200) − ln(10<sup>−5</sup>)].</p>
+<p>Wan actually generates color; at first we only exported the grayscale mean. Since the decoder only ever looks at that mean, any two colors with the same mean sound identical. To the vocoder, $(0.6, 0.3, 0.3)$ and $(0.4, 0.4, 0.4)$ are the same pixel, so color costs nothing in audio. The only catch is rounding, so when we save 16-bit RGB we force $R + G + B = 3 \times \text{gray}$ at every pixel. Brightness $b \in [0, 1]$ maps to the log-mel value $\ln(10^{-5}) + b[\ln(200) - \ln(10^{-5})]$.</p>
 <p>For the professor, Wan is conditioned on a reference photo and Grad-TTS, a text-to-speech diffusion model, takes Auffusion’s place. The readout is reduced to the 80 mel bands Grad-TTS uses and resampled to 428 columns for its 22.05 kHz HiFi-GAN. The decoder never sees the sentence or the photo.</p>
 <p>The pig loses one extra frame at the end and runs 4.92 seconds; the others run 4.96. The players on this page use compressed MP4s, so decoding their frames gets you close to the original audio but not bit-exact. Exact reconstruction needs the lossless 16-bit frames, which we publish separately.</p>
-</details></div></div>
+</details>
 </section>
 <section class="chapter" id="iterations">
 <div class="eyebrow">03 &nbsp; Iterations</div><h2>How we got here</h2>
@@ -267,8 +287,7 @@ h1{letter-spacing:-.064em}.report{max-width:1060px}.chapter{border-top:1px solid
 <div class="bodycopy"><p>The joint train beats all three overlays on CLAP, but the comparison needs some context. The train’s audio generated on its own, with no picture to satisfy, scores higher still at <strong>0.596</strong>. Hiding sound in a moving image costs audio quality. What joint generation buys is a better trade between a watchable scene and a recognizable sound than blending can manage, at least on this scene.</p>
 <p>We also wanted proof that the sound really comes from the pixels. Starting from nothing but the lossless train frames, our CPU decoder reproduced <strong>all 79,360 samples</strong> of the archived waveform exactly. That settles where the sound comes from, not whether it sounds good. For that, you have to watch and listen.</p>
 <p>Generation is reproducible too. Rerunning the tiger from a clean checkout gave a bit-identical final latent, all 124 frames and the same waveform. The run took 16.5 minutes and about 27 GiB of memory on one RTX A6000.</p>
-<details><summary>How the overlay comparison was run</summary><p>The independent run used the same prompts, seeds and initial noise as the joint train, with every feedback step switched off. We stretched its finished spectrogram onto the video’s time grid, composited (1 − α) × video + α × spectrum for α = 0.25, 0.5 and 0.75, saved 16-bit frames and decoded them exactly like the joint result.</p><p>There is a subtlety here. Brightness encodes log magnitude, so blending pixels multiplies magnitudes. The result behaves like a geometric mixture of two spectra rather than two recordings played together, and any brightness in the scene turns into sound.</p><p>As a sanity check, compositing at α = 1, with no scene at all, gives a spectrum RMSE of just 0.00267 and an envelope correlation of 0.996. Resampling and filtering cost almost nothing, so nearly all of the overlay error comes from the picture.</p></details>
-<details><summary>Inputs, compute and scope of evaluation</summary><p>Everything runs on frozen pretrained weights, hand-written prompts and seeded noise. The professor also uses one reference image and a scripted sentence. We didn’t need a training set. Each five-second clip took 17–19 minutes on one 48 GB RTX A6000.</p><p>Our evaluation is modest. We judged motion, identity and flicker by eye, listened for recognizable events, measured spectral disagreement in the early car run and ran the controlled overlay comparison on the train. We haven’t yet run the temporal-constraint sweep or the concatenation-versus-crossfade test from our proposal. We also haven’t done a blind listening study or a benchmark across many scenes.</p></details></div></div>
+<details><summary>How the overlay comparison was run</summary><p>The independent run used the same prompts, seeds and initial noise as the joint train, with every feedback step switched off. We stretched its finished spectrogram onto the video’s time grid, composited $(1 - \alpha) \times \text{video} + \alpha \times \text{spectrum}$ for $\alpha = 0.25$, $0.5$ and $0.75$, saved 16-bit frames and decoded them exactly like the joint result.</p><p>There is a subtlety here. Brightness encodes log magnitude, so blending pixels multiplies magnitudes. The result behaves like a geometric mixture of two spectra rather than two recordings played together, and any brightness in the scene turns into sound.</p><p>As a sanity check, compositing at $\alpha = 1$, with no scene at all, gives a spectrum RMSE of just $0.00267$ and an envelope correlation of $0.996$. Resampling and filtering cost almost nothing, so nearly all of the overlay error comes from the picture.</p></details><details><summary>Inputs, compute and scope of evaluation</summary><p>Everything runs on frozen pretrained weights, hand-written prompts and seeded noise. The professor also uses one reference image and a scripted sentence. We didn’t need a training set. Each five-second clip took 17–19 minutes on one 48 GB RTX A6000.</p><p>Our evaluation is modest. We judged motion, identity and flicker by eye, listened for recognizable events, measured spectral disagreement in the early car run and ran the controlled overlay comparison on the train. We haven’t yet run the temporal-constraint sweep or the concatenation-versus-crossfade test from our proposal. We also haven’t done a blind listening study or a benchmark across many scenes.</p></details></div></div>
 </section>
 <section class="chapter" id="limitations"><div class="eyebrow">05 &nbsp; Limitations &amp; future work</div><div class="split">
 <h2>Where the illusion breaks</h2><div class="bodycopy">
