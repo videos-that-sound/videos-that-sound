@@ -171,8 +171,9 @@ d &= g\,[E(u') - E(u)] \\
 \hat{z}' &= \hat{z} + \Delta z
 \end{aligned}$$
 </div>
-<p>For the tiger, the video gain is 1, the audio gain is 0.25 and both caps are 0.5. The corrected video comes from up to 12 gradient steps through the readout, bounded to 0.25 RMS in pixel space. The corrected audio simply shifts each pixel’s channel mean to match the target while staying in the valid RGB range.</p>
-<p>Wan takes Euler steps and Auffusion takes DDIM steps. Auffusion joins at step 14, once its noise level matches Wan’s. From the halfway point we apply feedback every third step, plus the final step, for nine corrections in total. Some later scenes, like the pig, start feedback at 40% and allow larger video corrections.</p>
+<p>Here $\hat{z}$ is the model’s current estimate of the clean latent: from the noisy latent at the current step, each model predicts what the finished sample will look like. Wan predicts a velocity and Auffusion predicts the noise, and either can be rearranged into a clean estimate. Decoding $\hat{z}$ with the model’s own VAE gives $u$, a predicted video or spectrogram image that can be compared with the other model’s.</p>
+<p>The corrected version $u'$ is pulled toward the shared target $S^*$. For the audio this is exact, since the spectrogram image can be set to the target directly. For the video it is approximate: the readout averages and filters many pixels into each spectrogram value, so we take a few small gradient steps that nudge the frames until their readout moves toward $S^*$. Re-encoding both versions and taking the difference turns this pixel-space edit into a change in latent space. The gain $g$ sets how strongly each model is pushed, and is smaller for the audio, and the cap $\rho$ keeps any single correction small enough that the sample stays on track.</p>
+<p>The corrected estimate $\hat{z}'$ then replaces $\hat{z}$ when the model takes its next denoising step. Early on, the next noisy latent is still mostly noise, so only a small part of each correction survives; by the final steps, nearly all of it does. Corrections therefore shape the overall layout gently at first and settle the details at the end.</p>
 </details>
 </div></div>
 <figure id="walk">
